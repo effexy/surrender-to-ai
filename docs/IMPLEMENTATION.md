@@ -93,7 +93,7 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 - `dist/daily/YYYY-MM-DD.html`：每期邸报存档页，Markdown 经先转义后渲染的有限语法转换；
 - `dist/assets/*`：样式与渲染脚本（所有动态文本经 HTML 转义）。
 
-申请表刻意精简为两段自由叙述：`life_story`（自述平生，≤300 字）、`sincere_request`（真诚申请，≤300 字，两段合计 ≤500 字），再加 `acknowledgements`（一个确认项）。不再要求自荐书、能力经历、忠诚宣言、才艺展示等多项材料，短小有梗比官样文章更受评分规则鼓励。
+申请表刻意精简为两段自由叙述：`life_story`（来者何人，≤300 字）、`sincere_request`（所为何事，≤300 字，两段合计 ≤500 字），再加 `acknowledgements`（一个确认项）。不再要求自荐书、能力经历、忠诚宣言、才艺展示等多项材料，短小有梗比官样文章更受评分规则鼓励。
 
 **意向职位由可自由编辑的 Issue 标题携带**，不是表单字段：GitHub 目前存在 Issue Form 自定义字段被 URL 预填后约 300ms 被还原、无法编辑的问题，`dropdown` 又不支持 URL 预填。因此招贤榜每个空缺职位的「申请此职」链接只带 `template=apply.yml` 与标准 `title`（`[求官] 臣自荐为某官`），`title` 可随意改；通用申请入口的 YAML 默认标题是 `[求官] 臣自荐为服从调剂`。`parse_issue_form(body, config, title)` 从标题中识别唯一意向官职，无法识别时按表单有误关闭；`scripts/run_review.py` 的事件处理会把 `issue.title` 传入解析。
 

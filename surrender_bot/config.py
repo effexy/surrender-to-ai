@@ -160,7 +160,7 @@ class BotConfig:
         if len(ids) != len(set(ids)):
             raise ConfigError("Issue Form 字段 id 重复")
         if [f.get("type") for f in form_fields] != ["textarea", "textarea", "checkboxes"]:
-            raise ConfigError("Issue Form 必须是两段 textarea（自述平生、真诚申请）加一个确认项")
+            raise ConfigError("Issue Form 必须是两段 textarea（来者何人、所为何事）加一个确认项")
         # GitHub 的 URL 预填 Issue Form 字段目前会被还原、无法编辑。意向官职改由可编辑的 Issue 标题携带。
         if self.adjustment_option not in str(self.issue_form.get("title", "")):
             raise ConfigError("Issue Form 默认标题必须包含调剂选项")

@@ -200,7 +200,7 @@ def cleaned_application_fields(application: ParsedApplication) -> dict[str, str]
 
 
 def fallback_memorial_quote(application: ParsedApplication, max_chars: int = 72) -> str:
-    """当模型未给出奏折摘句时，从自述平生、真诚申请中依次截取第一段可用文字。"""
+    """当模型未给出奏折摘句时，从「来者何人」「所为何事」中依次截取第一段可用文字。"""
     cleaned = cleaned_application_fields(application)
     for key in ("life_story", "sincere_request"):
         normalized = " ".join(cleaned[key].split()).strip()

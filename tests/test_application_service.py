@@ -164,7 +164,7 @@ def test_invalid_form_is_closed_with_helpful_comment_and_no_llm_call() -> None:
     assert first.status == "form_invalid"
     assert llm.call_count == 0
     assert len(fake.comments[7]) == 1
-    assert "表单有误" in fake.comments[7][0]["body"] and "真诚申请" in fake.comments[7][0]["body"]
+    assert "表单有误" in fake.comments[7][0]["body"] and "所为何事" in fake.comments[7][0]["body"]
     assert fake.issue_active[7]["state"] == "closed"
     assert "表单有误" in fake.issue_active[7]["labels"]
     assert store.read().get_json("applications.json")["by_issue"] == {}

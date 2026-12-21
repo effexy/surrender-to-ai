@@ -6,7 +6,7 @@
 配套规则：config/honors.yml → honorary_titles、title_policy。
 模板变量：
   {{CANDIDATE_JSON}}         {"login":"...", "total": 0-100, "scores": {...}, "preliminary_outcome":"reject|waitlist", "requested_position_title":"...", "summary":"...", "highlight":"...", "honorary_angle":"..."}
-  {{APPLICATION_JSON}}       同一份不可信申请纯文本 JSON（position_raw 从 Issue 标题识别的意向职位、life_story 自述平生、sincere_request 真诚申请）
+  {{APPLICATION_JSON}}       同一份不可信申请纯文本 JSON（position_raw 从 Issue 标题识别的意向职位、life_story 来者何人、sincere_request 所为何事）
   {{EXISTING_TITLES_JSON}}   已占用的全部封号/虚衔字符串数组，必须避开
 -->
 

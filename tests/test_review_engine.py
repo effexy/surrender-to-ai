@@ -104,7 +104,7 @@ def test_two_sections_are_cleaned_scored_and_quoted(config: BotConfig) -> None:
     assert strip_scaffold_text("【臣的投名状】\n（把横线换成你的话）\n臣，＿＿\n臣有两把刷子。") == "臣有两把刷子。"
 
     quote = "再把臣的咖啡钱列入研发支出"
-    llm = MockLLM([approve_payload(memorial_quote=quote)])  # 摘句来自第二段「真诚申请」
+    llm = MockLLM([approve_payload(memorial_quote=quote)])  # 摘句来自第二段「所为何事」
     engine = ReviewEngine(config, llm, roll_source=fail_roll)
     result = engine.review(app, make_applicant(), snapshot(config))
     prompt = llm.calls[0].messages[0]["content"]

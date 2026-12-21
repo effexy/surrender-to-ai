@@ -143,7 +143,7 @@ limits:
   in_office_officials_may_reapply: false
   defected_former_officials_may_reapply_after_return: true
   duplicate_body_hash_policy: "do not re-review while previous decision is final"
-  # 申请表只保留两段自然短文：自述平生、真诚申请。少填、好玩、短小精悍。
+  # 申请表只保留两段自然短文：来者何人、所为何事。少填、好玩、短小精悍。
   max_life_story_chars: 300
   max_sincere_request_chars: 300
   max_application_total_chars: 500

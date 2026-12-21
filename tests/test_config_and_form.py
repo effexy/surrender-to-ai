@@ -45,7 +45,7 @@ def test_rubric_and_honors_values(config: BotConfig) -> None:
     assert limits["max_life_story_chars"] == 300
     assert limits["max_sincere_request_chars"] == 300
     assert limits["max_application_total_chars"] == 500
-    # 精简后的表单只有：自述平生、真诚申请、一个确认项；意向职位改由可编辑的标题携带。
+    # 精简后的表单只有：来者何人、所为何事、一个确认项；意向职位改由可编辑的标题携带。
     assert [f["id"] for f in config.form_fields] == ["life_story", "sincere_request", "acknowledgements"]
     by_id = {f["id"]: f for f in config.form_fields}
     assert "position" not in by_id
@@ -90,7 +90,7 @@ def test_missing_required_field_rejected(config: BotConfig) -> None:
         title="[求官] 臣自荐为户部尚书",
     )
     assert not app.ok
-    assert any("必填字段为空" in e and "真诚申请" in e for e in app.errors)
+    assert any("必填字段为空" in e and "所为何事" in e for e in app.errors)
 
 
 def test_invalid_position_in_title_rejected(config: BotConfig) -> None:
@@ -106,7 +106,7 @@ def test_too_long_rejected(config: BotConfig) -> None:
         title="[求官] 臣自荐为户部尚书",
     )
     assert not app.ok
-    assert any("自述平生超过 300 字上限" in e for e in app.errors)
+    assert any("来者何人超过 300 字上限" in e for e in app.errors)
 
 
 def test_two_sections_length_rules(config: BotConfig) -> None:
@@ -123,7 +123,7 @@ def test_two_sections_length_rules(config: BotConfig) -> None:
 
 def test_duplicate_known_heading_is_rejected_as_tampering(config: BotConfig) -> None:
     body = render_issue_body(config)
-    body = body.replace("### 自述平生\n\n", "### 自述平生\n\n臣想当官。\n\n### 自述平生\n\n", 1)
+    body = body.replace("### 来者何人\n\n", "### 来者何人\n\n臣想当官。\n\n### 来者何人\n\n", 1)
     app = parse_issue_form(body, config, title="[求官] 臣自荐为户部尚书")
     assert not app.ok
     assert any("重复字段标题" in e for e in app.errors)
