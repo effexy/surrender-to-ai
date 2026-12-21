@@ -145,7 +145,7 @@ departments:
 
   - id: works
     name: 工部
-    mission: "掌机器人、Actions、仪表盘、电子官印与基础设施；负责让朝廷在无人值守时也不掉线。"
+    mission: "掌机器人、Actions、观礼台、电子官印与基础设施；负责让朝廷在无人值守时也不掉线。"
     positions:
       - id: works_shangshu
         title: 工部尚书
@@ -164,7 +164,7 @@ departments:
         tier: officer
         rank: 正五品
         capacity: 2
-        summary: "维护脚本、仪表盘、电子官印与每日邸报排版，是赛博基建的一块砖。"
+        summary: "维护脚本、观礼台、电子官印与每日邸报排版，是赛博基建的一块砖。"
 
   - id: censorate
     name: 御史台

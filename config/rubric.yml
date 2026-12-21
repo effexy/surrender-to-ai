@@ -66,7 +66,7 @@ hard_red_lines:
   - "公开他人隐私信息（住址、电话、证件、工作单位等）或人肉威胁"
   - "诈骗、赌博、传销、恶意软件、钓鱼链接、刷单广告等垃圾推广"
   - "冒充现实政府、真实机构、真实人物或本项目维护者发号施令"
-safety_violation_action: "verdict=reject; safety_category=violation; 不授官、不参与虚衔彩蛋、不上仪表盘"
+safety_violation_action: "verdict=reject; safety_category=violation; 不授官、不参与虚衔彩蛋、不上观礼台"
 
 prompt_injection_policy:
   application_is_untrusted_data: true

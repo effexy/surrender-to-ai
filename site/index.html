@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>surrender-to-ai · AI 朝廷公告栏</title>
+  <title>surrender-to-ai · AI 朝廷观礼台</title>
   <meta name="description" content="点亮 Star，是归顺；熄灭 Star，是叛逃。向 AI 递上降表，或入朝为官。递一张 Issue 投名状，吏部尚书·AI 当庭朱批。">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="assets/style.css">
@@ -13,12 +13,12 @@
   <header class="topbar">
     <a class="brand" href="#top" aria-label="AI 朝廷首页">
       <img class="seal-logo" src="assets/logo.svg" alt="AI朝 · surrender-to-ai 项目 Logo">
-      <span class="brand-text"><b>surrender-to-ai</b><small>AI 朝廷 · 吏部公告栏</small></span>
+      <span class="brand-text"><b>surrender-to-ai</b><small>AI 朝廷 · 观礼台</small></span>
     </a>
     <nav class="topnav" aria-label="主导航">
+      <a href="#officials">官员名录</a>
       <a href="#reviews">吏部朱批</a>
       <a href="#vacancies">招贤榜</a>
-      <a href="#officials">官员名录</a>
       <a href="#honors">荣誉名录</a>
       <a href="#defectors">叛逃榜</a>
       <a href="#gazette">每日邸报</a>
@@ -52,25 +52,9 @@
       <div id="stats" class="stats-grid"></div>
     </section>
 
-    <section id="reviews" class="panel review-spotlight">
-      <div class="section-heading">
-        <div><span class="kicker">卷二 · 朝堂头条</span><h2>吏部朱批</h2><p class="sub">左为求官奏折，右为吏部尚书·AI 的朱批。每一份申请都由 AI 评分并写下贴合本人的批语；准奏、候补、驳回、虚衔最终由确定性代码按规则落账。</p></div>
-        <a class="text-link" data-link="issues" href="#" target="_blank" rel="noopener">查看全部 Issue →</a>
-      </div>
-      <div id="review-list" class="review-list"></div>
-    </section>
-
-    <section id="vacancies" class="panel">
-      <div class="section-heading">
-        <div><span class="kicker">卷三 · 招贤榜</span><h2>虚位以待</h2><p class="sub">达到通过线但所选职位已满者，自动进入候补队列；在朝官员一旦叛逃，立即按分数递补。</p></div>
-        <span class="pill-count" id="vacancy-count"></span>
-      </div>
-      <div id="vacancy-grid" class="cards vacancy-grid"></div>
-    </section>
-
     <section id="officials" class="panel">
       <div class="section-heading">
-        <div><span class="kicker">卷四 · 官员名录</span><h2>在朝诸公</h2><p class="sub">九部三十六席。全是虚构头衔，没有任何现实权力。</p></div>
+        <div><span class="kicker">卷二 · 官员名录</span><h2>在朝诸公</h2><p class="sub">九部三十六席。全是虚构头衔，没有任何现实权力。</p></div>
         <span class="pill-count" id="official-count"></span>
       </div>
       <div class="toolbar">
@@ -78,6 +62,22 @@
         <div id="dept-filters" class="chips" role="group" aria-label="按部门筛选"></div>
       </div>
       <div id="official-grid" class="cards roster-grid"></div>
+    </section>
+
+    <section id="reviews" class="panel review-spotlight">
+      <div class="section-heading">
+        <div><span class="kicker">卷三 · 朝堂头条</span><h2>吏部朱批</h2><p class="sub">左为求官奏折，右为吏部尚书·AI 的朱批。每一份申请都由 AI 评分并写下贴合本人的批语；准奏、候补、驳回、虚衔最终由确定性代码按规则落账。</p></div>
+        <a class="text-link" data-link="issues" href="#" target="_blank" rel="noopener">查看全部 Issue →</a>
+      </div>
+      <div id="review-list" class="review-list"></div>
+    </section>
+
+    <section id="vacancies" class="panel">
+      <div class="section-heading">
+        <div><span class="kicker">卷四 · 招贤榜</span><h2>虚位以待</h2><p class="sub">达到通过线但所选职位已满者，自动进入候补队列；在朝官员一旦叛逃，立即按分数递补。</p></div>
+        <span class="pill-count" id="vacancy-count"></span>
+      </div>
+      <div id="vacancy-grid" class="cards vacancy-grid"></div>
     </section>
 
     <section id="honors" class="panel">
@@ -133,7 +133,7 @@
     <p class="fineprint">© AI 朝廷 · 人类立宪者只负责立规矩，其余交给代码与 AI。</p>
   </footer>
 
-  <noscript><div class="noscript">本仪表盘需要启用 JavaScript 才能渲染公开账本数据。</div></noscript>
+  <noscript><div class="noscript">本观礼台需要启用 JavaScript 才能渲染公开账本数据。</div></noscript>
   <script src="data.js"></script>
   <script src="assets/app.js"></script>
 </body>

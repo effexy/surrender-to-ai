@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""构建 GitHub Pages 静态仪表盘：读取 state 分支 → 生成 dist/（index.html、data.js、assets、daily 存档）。"""
+"""构建 GitHub Pages 静态观礼台：读取 state 分支 → 生成 dist/（index.html、data.js、assets、daily 存档）。"""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from surrender_bot.state_store import StateStore  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="生成 AI 朝廷仪表盘静态站点")
+    parser = argparse.ArgumentParser(description="生成 AI 朝廷观礼台静态站点")
     parser.add_argument("--output", default="dist")
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", ""))
     args = parser.parse_args()

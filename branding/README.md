@@ -4,7 +4,7 @@
 
 | 文件 | 规格 | 用途 |
 | --- | --- | --- |
-| [`../site/assets/logo.svg`](../site/assets/logo.svg) | 矢量 SVG，默认显示 72×72 | 仪表盘页眉、favicon、矢量母版 |
+| [`../site/assets/logo.svg`](../site/assets/logo.svg) | 矢量 SVG，默认显示 72×72 | 观礼台页眉、favicon、矢量母版 |
 | [`logo-72.png`](./logo-72.png) | 72×72 透明底 PNG，7.5 KB | README 顶部标志（真实像素尺寸，任何 Markdown 预览器都不会放大） |
 | [`avatar-512.png`](./avatar-512.png) | 512×512 PNG，102 KB | GitHub 账号 / 组织头像（上传后会按圆形裁切） |
 | [`social-preview.png`](./social-preview.png) | 1280×640 PNG，168 KB | GitHub 仓库 Social preview 社交分享卡片 |

@@ -283,7 +283,7 @@ class ApplicationService:
                     }
                 )
 
-        # ---- event ledger（邸报/仪表盘的唯一事实来源） ----
+        # ---- event ledger（邸报/观礼台的唯一事实来源） ----
         base_event = {"at": now_iso, "issue_number": issue_number, "login": record["login"], "user_id": record["user_id"]}
         is_public_review = result.outcome != "violation"
         memorial_quote = _plain_public_excerpt(result.raw.memorial_quote, 100) if is_public_review else ""

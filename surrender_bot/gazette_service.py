@@ -317,7 +317,7 @@ def _bounded_lines(items: list[Any], formatter: Callable[[Any], str], rules: dic
         omitted = len(items) - len(shown)
     lines = [formatter(item) for item in shown]
     if omitted:
-        lines.append(f"- ……另有 {omitted} 条记录，详见仪表盘名录。")
+        lines.append(f"- ……另有 {omitted} 条记录，详见观礼台名录。")
     return lines
 
 

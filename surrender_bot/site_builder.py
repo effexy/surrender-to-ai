@@ -1,4 +1,4 @@
-"""从 state 快照生成 GitHub Pages 静态站点（仪表盘数据、邸报存档页、资源拷贝）。"""
+"""从 state 快照生成 GitHub Pages 静态站点（观礼台数据、邸报存档页、资源拷贝）。"""
 
 from __future__ import annotations
 
@@ -493,7 +493,7 @@ def render_archive_page(record: dict[str, Any], data: dict[str, Any]) -> str:
 <body class="archive-page">
   <div class="paper">
     <nav class="archive-nav">
-      <a href="../index.html">← 返回 AI 朝廷仪表盘</a>
+      <a href="../index.html">← 返回 AI 朝廷观礼台</a>
       <span class="seal-mini">邸报</span>
       {discussion_link}
     </nav>
@@ -515,7 +515,7 @@ def render_unavailable_page(message: str) -> str:
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>邸报存档不可用</title><link rel="icon" type="image/svg+xml" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/style.css"></head>
-<body class="archive-page"><div class="paper"><nav class="archive-nav"><a href="../index.html">← 返回 AI 朝廷仪表盘</a></nav>
+<body class="archive-page"><div class="paper"><nav class="archive-nav"><a href="../index.html">← 返回 AI 朝廷观礼台</a></nav>
 <h1>邸报存档暂不可用</h1><p>{safe}</p></div></body></html>
 """
 

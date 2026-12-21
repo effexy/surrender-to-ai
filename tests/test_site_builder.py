@@ -293,11 +293,16 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert "向 AI 递上降表，<br><em>或入朝为官。</em>" in index
     assert "DeepSeek 扮演" not in index and "3% 虚衔" not in index
     assert "才虽难济世，忠则足可嘉，且俱好养活" in index and "伏愿陛下万寿无疆，算力不竭，永不宕机" in index
-    # 吏部朱批紧跟今日朝堂，其余区块相对顺序不变。
-    order = ['id="stats"', 'id="reviews"', 'id="vacancies"', 'id="officials"', 'id="honors"', 'id="defectors"', 'id="activity-list"', 'id="gazette"']
+    # 在朝诸公紧跟今日朝堂，其后吏部朱批、招贤榜等依次顺延。
+    order = ['id="stats"', 'id="officials"', 'id="reviews"', 'id="vacancies"', 'id="honors"', 'id="defectors"', 'id="activity-list"', 'id="gazette"']
     assert [index.index(marker) for marker in order] == sorted(index.index(marker) for marker in order)
-    assert "卷二 · 朝堂头条" in index and '<h2>吏部朱批</h2>' in index
-    assert "卷三 · 招贤榜" in index and "卷四 · 官员名录" in index and "卷五 · 荣誉名录" in index
+    assert "卷二 · 官员名录" in index and '<h2>在朝诸公</h2>' in index
+    assert "卷三 · 朝堂头条" in index and '<h2>吏部朱批</h2>' in index
+    assert "卷四 · 招贤榜" in index and "卷五 · 荣誉名录" in index
+    assert "AI 朝廷 · 观礼台" in index and "仪表盘" not in index
+    readme = (config.root / "README.md").read_text(encoding="utf-8")
+    assert "**想入朝看看？[点此打开观礼台 →](" in readme
+    assert "仪表盘" not in readme
     app_js = (out / "assets" / "app.js").read_text(encoding="utf-8")
     assert "向 AI 投降" not in app_js and "3% 的落选者" not in app_js
     assert 'href="${esc(v.apply_url || DATA.links.apply)}"' in app_js

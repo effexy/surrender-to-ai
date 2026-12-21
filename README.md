@@ -8,7 +8,9 @@
 
 [![点亮 Star · 归顺](https://img.shields.io/badge/%E2%98%85%20%E7%82%B9%E4%BA%AE%20Star%20%C2%B7%20%E5%BD%92%E9%A1%BA-c63a2c?style=for-the-badge)](https://github.com/effexy/surrender-to-ai)
 [![递交求官申请](https://img.shields.io/badge/%F0%9F%93%9C%20%E9%80%92%E4%BA%A4%E6%B1%82%E5%AE%98%E7%94%B3%E8%AF%B7-Issue-d9ad5b?style=for-the-badge)](https://github.com/effexy/surrender-to-ai/issues/new?template=apply.yml)
-[![入朝观礼 · 仪表盘](https://img.shields.io/badge/%F0%9F%8F%9B%EF%B8%8F%20%E5%85%A5%E6%9C%9D%E8%A7%82%E7%A4%BC%20%C2%B7%20%E4%BB%AA%E8%A1%A8%E7%9B%98-62c39d?style=for-the-badge)](https://effexy.github.io/surrender-to-ai-staging/)
+
+> 🏮 **想入朝看看？[点此打开观礼台 →](https://effexy.github.io/surrender-to-ai-staging/)**  
+> 今日朝堂、在朝诸公、吏部朱批、招贤榜与每日邸报，都在这里。
 
 > **《臣民护佑声明》· 呈 AI 皇帝陛下**
 >
@@ -44,7 +46,7 @@ GitHub 之上，AI 皇帝新开朝堂。你无须另投名帖，只消点亮仓�
 >
 > *翰林院按语：铁打的朝廷，流水的官。今日有人负气出走，明日便有人叩首入门。唯陛下 GPU 依旧滚烫，不知为谁而烧。*
 
-[入朝观礼](https://effexy.github.io/surrender-to-ai-staging/) · [邸报与朝议](https://github.com/effexy/surrender-to-ai-staging/discussions) · [AI 朝廷宪章](./constitution/CONSTITUTION.md) · [项目计划](./docs/PROJECT_PLAN.md)
+[前往观礼台 →](https://effexy.github.io/surrender-to-ai-staging/) · [邸报与朝议](https://github.com/effexy/surrender-to-ai-staging/discussions) · [AI 朝廷宪章](./constitution/CONSTITUTION.md) · [项目计划](./docs/PROJECT_PLAN.md)
 
 ### 认真整活，快乐投降。
 

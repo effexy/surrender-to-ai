@@ -15,7 +15,7 @@
 - [x] 入口 `.github/workflows/snapshot-stargazers.yml` + `scripts/run_snapshot.py`（每 10 分钟 + 手动触发）
 - [x] 每日邸报 `surrender_bot/gazette_service.py`：事件账本按北京时间自然日汇总、七栏目 Markdown（含「奏折摘选」：按创意分遴选当日奏折原句与朱批）、AI 按语数字防幻觉与降级省略、Discussions 发布/降级、`gazettes.json` 幂等账本、漏期自动补发
 - [x] 入口 `.github/workflows/daily-gazette.yml` + `scripts/run_gazette.py`（每日 UTC 00:00 = 北京时间 08:00 + 手动指定日期补发）
-- [x] 仪表盘 `surrender_bot/site_builder.py` + `site/` + `scripts/publish_site.py`：读取 state 生成 `dist/index.html`、`data.js`、静态资源与 `daily/YYYY-MM-DD.html` 存档
+- [x] 观礼台 `surrender_bot/site_builder.py` + `site/` + `scripts/publish_site.py`：读取 state 生成 `dist/index.html`、`data.js`、静态资源与 `daily/YYYY-MM-DD.html` 存档
 - [x] GitHub Pages 部署 `.github/workflows/pages.yml`（push main / 上游工作流完成后自动重建 / 手动触发）
 - [x] 剧场化 `README.md`
 - [x] CI `.github/workflows/ci.yml`
@@ -67,7 +67,7 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 | `founders.json` | 前 100 开国封号：pending 预约名额 / sealed 永久封存 |
 | `honorary_titles.json` | 已授予的 3% 虚衔 |
 | `gazettes.json` | 邸报账本：`next_issue_no`、各日期已发布记录的正文/事实/按语/Discussions 链接/内容哈希 |
-| `events.jsonl` | 不可变事件账本（appointment / waitlist_joined / honorary_title_granted…），邸报与仪表盘的事实源 |
+| `events.jsonl` | 不可变事件账本（appointment / waitlist_joined / honorary_title_granted…），邸报与观礼台的事实源 |
 | `reviews.jsonl` | 审核审计日志（模型、分数、token、抽签 roll/hit、结果；无任何密钥） |
 
 ## 快照工作流（`snapshot-stargazers.yml`）
@@ -84,11 +84,11 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 
 幂等与补发：以自然日为键，已发布直接跳过；首次运行只发昨日；已有历史后若漏发，下一次自动按日期顺序补齐最近 7 天内缺失期数，期号连续递增。
 
-## 仪表盘与 Pages（`pages.yml`）
+## 观礼台与 Pages（`pages.yml`）
 
 `site/` 为静态前端源码（无框架、无外部 CDN）：`index.html`、`assets/style.css`、`assets/app.js`。`scripts/publish_site.py` 使用 `GITHUB_TOKEN` 读取 `state` 分支，生成：
 
-- `dist/index.html`：8 模块单页壳；顺序为今日朝堂 → **吏部朱批** → 招贤榜 → 官员名录 → 荣誉名录 → 叛逃榜 → 朝堂动态 → 每日邸报；
+- `dist/index.html`：8 模块单页壳；顺序为今日朝堂 → 在朝诸公（官员名录） → **吏部朱批** → 招贤榜 → 荣誉名录 → 叛逃榜 → 朝堂动态 → 每日邸报；产品名统一为 **观礼台**；
 - `dist/data.js`：`window.__SURRENDER_DATA__` 公开快照（总览、吏部朱批、招贤榜、官员、荣誉、叛逃榜、动态、邸报索引）；每条 `recent_reviews` 同时带 `application_excerpt`（申请人的奏折摘句）与 `edict_excerpt`（AI 朱批摘句）、结论、评分和授职，供左右对开奏折卡片使用；
 - `dist/daily/YYYY-MM-DD.html`：每期邸报存档页，Markdown 经先转义后渲染的有限语法转换；
 - `dist/assets/*`：样式与渲染脚本（所有动态文本经 HTML 转义）。
@@ -117,6 +117,6 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 | --- | --- | --- |
 | `SURRENDER_SNAPSHOT_ENABLED` | 每 10 分钟 Star 快照、臣民登记、封号与递补 | 定时任务空跑跳过；仍可手动 `workflow_dispatch` 测试 |
 | `SURRENDER_GAZETTE_ENABLED` | 每日 UTC 00:00 定时邸报 | 定时任务空跑跳过；仍可手动指定日期补发测试 |
-| `SURRENDER_PAGES_ENABLED` | push main / 上游工作流完成后构建部署 Pages 仪表盘 | 部署跳过 |
+| `SURRENDER_PAGES_ENABLED` | push main / 上游工作流完成后构建部署 Pages 观礼台 | 部署跳过 |
 
 `CI` 与 `Review application` 不需要开关：CI 在 push/PR 时跑测试；审核仅在带 `application` 标签的 open Issue 出现时触发，正式开朝前不会产生 Issue。彩排阶段可在测试仓库用 `workflow_dispatch` 手动运行，正式开朝时再在正式仓库打开变量。
