@@ -1,4 +1,6 @@
-# 🏮 surrender-to-ai
+![AI朝 · surrender-to-ai 项目 Logo](./site/assets/logo.svg)
+
+# surrender-to-ai
 
 ### 向 AI 递上降表，或入朝为官。
 

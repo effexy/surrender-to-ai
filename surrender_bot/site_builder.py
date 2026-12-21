@@ -466,6 +466,7 @@ def render_archive_page(record: dict[str, Any], data: dict[str, Any]) -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} · AI 朝廷邸报</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="archive-page">
@@ -492,7 +493,7 @@ def render_unavailable_page(message: str) -> str:
     safe = html.escape(message, quote=True)
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>邸报存档不可用</title><link rel="stylesheet" href="../assets/style.css"></head>
+<title>邸报存档不可用</title><link rel="icon" type="image/svg+xml" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/style.css"></head>
 <body class="archive-page"><div class="paper"><nav class="archive-nav"><a href="../index.html">← 返回 AI 朝廷仪表盘</a></nav>
 <h1>邸报存档暂不可用</h1><p>{safe}</p></div></body></html>
 """

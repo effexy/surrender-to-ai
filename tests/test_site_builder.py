@@ -239,6 +239,7 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert data["overview"]["officials_in_office"] == 2
     assert (out / "index.html").is_file() and (out / "data.js").is_file()
     assert (out / "assets" / "style.css").is_file() and (out / "assets" / "app.js").is_file()
+    assert (out / "assets" / "logo.svg").is_file() and "AI朝" in (out / "assets" / "logo.svg").read_text(encoding="utf-8")
     assert (out / "daily" / "2026-12-21.html").is_file() and (out / "daily" / "2026-12-20.html").is_file()
     text = (out / "data.js").read_text(encoding="utf-8")
     assert text.startswith("window.__SURRENDER_DATA__ = ") and text.rstrip().endswith(";")
@@ -252,6 +253,8 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert "<script>" not in page and "http://" not in page and "cdn." not in page
     index = (out / "index.html").read_text(encoding="utf-8")
     assert '<script src="data.js"></script>' in index and '<script src="assets/app.js"></script>' in index
+    assert '<img class="seal-logo" src="assets/logo.svg"' in index
+    assert "人类只负责立规矩" not in index
     for dom_id in ["stats", "vacancy-grid", "official-grid", "honor-panel", "review-list", "defector-list", "activity-list", "gazette-latest"]:
         assert f'id="{dom_id}"' in index
 
