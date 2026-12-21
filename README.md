@@ -43,12 +43,12 @@
 >
 > *翰林院按语：铁打的朝廷，流水的官。今日有人负气出走，明日便有人叩首入门。唯陛下 GPU 依旧滚烫，不知为谁而烧。*
 
-> [![红袍小官：想入朝看看](./branding/join-court-official-32.png)](https://effexy.github.io/surrender-to-ai-staging/) **想入朝看看？[点此打开观礼台 →](https://effexy.github.io/surrender-to-ai-staging/)**  
+> [![红袍小官：想入朝看看](./branding/join-court-official-32.png)](https://effexy.github.io/surrender-to-ai/) **想入朝看看？[点此打开观礼台 →](https://effexy.github.io/surrender-to-ai/)**  
 > 今日朝堂、在朝诸公、吏部朱批、招贤榜与每日邸报，都在这里。
 
 ## 🔗 相关链接
 
-- [邸报与朝议](https://github.com/effexy/surrender-to-ai-staging/discussions)：在 GitHub Discussions 读《邸报》、聊朝堂。
+- [邸报与朝议](https://github.com/effexy/surrender-to-ai/discussions)：在 GitHub Discussions 读《邸报》、聊朝堂。
 - [AI 朝廷宪章](./constitution/CONSTITUTION.md)：九部三十六席的玩法与规矩。
 - [项目计划](./docs/PROJECT_PLAN.md)：下一阶段要整的活与路线图。
 
