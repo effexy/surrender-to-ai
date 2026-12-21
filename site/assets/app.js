@@ -86,7 +86,7 @@
       const shown = officials.filter((o) => (deptFilter === "all" || o.department_id === deptFilter) && (!q || `${o.login} ${o.title} ${o.department} ${o.rank}`.toLowerCase().includes(q)));
       $("#official-grid").innerHTML = shown.length ? shown.map((o) => `
         <article class="official-card">
-          <div class="official-head"><span class="login">@${esc(o.login)}</span><span class="tag ${o.source === "succession" ? "tone-gold" : "tone-jade"}">${o.source === "succession" ? "候补递补" : "科举授官"}</span></div>
+          <div class="official-head">${o.profile_url ? `<a class="login official-login" href="${esc(o.profile_url)}" target="_blank" rel="noopener" title="打开 @${esc(o.login)} 的 GitHub 主页">@${esc(o.login)}</a>` : `<span class="login">@${esc(o.login)}</span>`}<span class="tag ${o.source === "succession" ? "tone-gold" : "tone-jade"}">${o.source === "succession" ? "候补递补" : "科举授官"}</span></div>
           <h3 class="official-title">${esc(o.title)}</h3>
           <p class="official-dept">${esc(o.department)} · ${esc(o.rank)} · ${esc(o.tier === "head" ? "主官" : o.tier === "deputy" ? "副官" : "属官")}</p>
           <div class="official-meta"><span>授官 ${esc(fmtDate(o.appointed_at))}</span>${o.issue_url ? `<a href="${esc(o.issue_url)}" target="_blank" rel="noopener">原旨 Issue #${esc(o.issue_number)} →</a>` : "<span>名录在册</span>"}</div>

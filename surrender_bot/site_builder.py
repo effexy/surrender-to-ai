@@ -200,10 +200,12 @@ def build_site_data(
         for member in seats.get(pos.id, []) or []:
             uid = int(member.get("user_id", -1))
             official_user_ids.add(uid)
+            login = str(member.get("login", ""))
             officials.append(
                 {
                     "user_id": uid,
-                    "login": str(member.get("login", "")),
+                    "login": login,
+                    "profile_url": f"https://github.com/{quote(login, safe='')}" if login else None,
                     "title": pos.title,
                     "rank": pos.rank,
                     "tier": pos.tier,

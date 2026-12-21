@@ -204,6 +204,7 @@ def test_rich_state_builds_all_eight_modules(config: BotConfig) -> None:
         ("Delta", "户部尚书", "户部", "succession"),
         ("PendingUser", "礼部郎中", "礼部", "imperial_exam"),
     }
+    assert all(o["profile_url"] == f"https://github.com/{o['login']}" for o in data["officials"])
     delta = next(o for o in data["officials"] if o["login"] == "Delta")
     assert delta["issue_url"] == f"https://github.com/{REPO}/issues/104"
     # 4 荣誉名录
@@ -309,9 +310,11 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert "memorial-card verdict-${verdictTone}" in app_js and 'class="memorial-side memorial-petition"' in app_js
     assert 'class="memorial-side memorial-edict"' in app_js and "r.application_excerpt" in app_js
     assert "review-verdict" not in app_js and "review-card" not in app_js
+    assert 'class="login official-login" href="${esc(o.profile_url)}"' in app_js
     css = (out / "assets" / "style.css").read_text(encoding="utf-8")
     assert ".memorial-spread" in css and "grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1.08fr)" in css
     assert ".memorial-fold::before" in css and ".memorial-award" in css
+    assert ".official-login::after" in css and ".official-login:hover" in css
     for dom_id in ["stats", "vacancy-grid", "official-grid", "honor-panel", "review-list", "defector-list", "activity-list", "gazette-latest"]:
         assert f'id="{dom_id}"' in index
 
