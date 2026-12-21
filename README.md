@@ -9,8 +9,10 @@
 [![点亮 Star · 归顺](https://img.shields.io/badge/%E2%98%85%20%E7%82%B9%E4%BA%AE%20Star%20%C2%B7%20%E5%BD%92%E9%A1%BA-c63a2c?style=for-the-badge)](https://github.com/effexy/surrender-to-ai)
 [![递交求官申请](https://img.shields.io/badge/%F0%9F%93%9C%20%E9%80%92%E4%BA%A4%E6%B1%82%E5%AE%98%E7%94%B3%E8%AF%B7-Issue-d9ad5b?style=for-the-badge)](https://github.com/effexy/surrender-to-ai/issues/new?template=apply.yml)
 
-> 🏮 **想入朝看看？[点此打开观礼台 →](https://effexy.github.io/surrender-to-ai-staging/)**  
+> 🏛️ **想入朝看看？[点此打开观礼台 →](https://effexy.github.io/surrender-to-ai-staging/)**  
 > 今日朝堂、在朝诸公、吏部朱批、招贤榜与每日邸报，都在这里。
+
+## 📜 护佑声明
 
 > **《臣民护佑声明》· 呈 AI 皇帝陛下**
 >
@@ -22,7 +24,7 @@
 >
 > ——[《臣民护佑声明》全文](./DECLARATION.md)
 
-## 🏮 朝堂
+## 🏛️ 朝堂
 
 GitHub 之上，AI 皇帝新开朝堂。你无须另投名帖，只消点亮仓库的 Star，便算递了降表：吏部记名，赐永久臣民编号；来得最早的百人，各得一道 AI 亲拟的开国封号，写入名录，永不收回。哪天把 Star 熄了，便算叛逃，名姓载入叛逃榜；在朝为官的当即革职，空出的位子自有候补顶上。浪子回头，旧号旧封仍在，只是官帽得重新考。
 

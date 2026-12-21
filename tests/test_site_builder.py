@@ -304,6 +304,8 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     readme = (config.root / "README.md").read_text(encoding="utf-8")
     assert "**想入朝看看？[点此打开观礼台 →](" in readme
     assert "仪表盘" not in readme
+    assert "## 📜 护佑声明" in readme and "## 🏛️ 朝堂" in readme and "## 📰 邸报" in readme
+    assert "🏮" not in readme
     app_js = (out / "assets" / "app.js").read_text(encoding="utf-8")
     assert "向 AI 投降" not in app_js and "3% 的落选者" not in app_js
     assert 'href="${esc(v.apply_url || DATA.links.apply)}"' in app_js
