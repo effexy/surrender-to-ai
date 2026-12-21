@@ -154,16 +154,17 @@ class BotConfig:
 
         # ---- issue form ----
         form_fields = [b for b in self.issue_form.get("body", []) if b.get("type") != "markdown"]
-        drop = next((b for b in form_fields if b.get("type") == "dropdown"), None)
-        if drop is None or drop.get("id") != "position":
-            raise ConfigError("Issue Form 缺少 position 下拉框")
-        options = list(drop.get("attributes", {}).get("options", []))
-        expected_options = [self.adjustment_option] + list(self._positions_by_title)
-        if options != expected_options:
-            raise ConfigError("Issue Form 的职位选项必须与 positions.yml 的职位名称及顺序完全一致")
         ids = [b["id"] for b in form_fields if "id" in b]
+        if ids != ["position", "pitch", "acknowledgements"]:
+            raise ConfigError("Issue Form 只保留 position、pitch、acknowledgements 三个字段，保持极简")
         if len(ids) != len(set(ids)):
             raise ConfigError("Issue Form 字段 id 重复")
+        position_field = form_fields[0]
+        # GitHub 的 dropdown 不走 URL 预填；用 input 才能让仪表盘「申请此职」自动带入官职名。
+        if position_field.get("type") != "input":
+            raise ConfigError("Issue Form 的 position 必须是可预填的 input 文本框")
+        if str(position_field.get("attributes", {}).get("value", "")).strip() != self.adjustment_option:
+            raise ConfigError("Issue Form 的职位文本框默认值必须为调剂选项")
         self.form_fields = form_fields
 
         # ---- rubric ----

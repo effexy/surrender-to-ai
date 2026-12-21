@@ -44,6 +44,12 @@ def test_rubric_and_honors_values(config: BotConfig) -> None:
     assert config.rubric["limits"]["max_pitch_chars"] == 500
     # 精简后的表单只有：意向官职、求官宣言、一个确认项。
     assert [f["id"] for f in config.form_fields] == ["position", "pitch", "acknowledgements"]
+    by_id = {f["id"]: f for f in config.form_fields}
+    assert by_id["position"]["type"] == "input"  # dropdown 不能被 URL 查询预填
+    assert by_id["position"]["attributes"]["value"] == "服从调剂"
+    assert by_id["pitch"]["type"] == "textarea"
+    assert "【臣的投名状】" in by_id["pitch"]["attributes"]["value"]
+    assert "上任第一把火：" in by_id["pitch"]["attributes"]["value"]
 
 
 def test_parse_valid_issue_form(config: BotConfig) -> None:
@@ -52,6 +58,21 @@ def test_parse_valid_issue_form(config: BotConfig) -> None:
     assert "二十元" in app.pitch and "咖啡钱" in app.pitch
     assert app.all_acknowledged()
     assert app.as_application_json() == {"position_raw": "户部尚书", "pitch": app.pitch}
+
+
+def test_generic_form_defaults_are_valid_and_prefilled(config: BotConfig) -> None:
+    defaults = {
+        f["id"]: str(f["attributes"].get("value", ""))
+        for f in config.form_fields
+        if f["type"] in ("input", "textarea")
+    }
+    assert defaults["position"] == "服从调剂" and "臣，＿＿" in defaults["pitch"]
+    app = make_application(config, defaults)
+    assert app.ok and app.position_raw == "服从调剂"
+    # 默认纯模板会通过格式预检；但审核前的清洗应当只剩空正文，避免模板自动拿分。
+    from surrender_bot.review import cleaned_application_fields
+
+    assert cleaned_application_fields(app)["pitch"] == ""
 
 
 def test_unchecked_acknowledgement_rejected(config: BotConfig) -> None:

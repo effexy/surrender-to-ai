@@ -23,7 +23,7 @@ def main() -> int:
     print(
         f"配置 OK：{len({p.department_id for p in config.all_positions})} 部门 / "
         f"{len(config.all_positions)} 种职位 / {config.total_seats} 席；"
-        f"Issue Form 选项 {len(config.form_fields[0]['attributes']['options'])} 个。"
+        f"Issue Form 精简为 {len(config.form_fields)} 个字段，意向官职默认「{config.adjustment_option}」。"
     )
     placeholder_re = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
     any_prompt = False

@@ -129,7 +129,7 @@ def parse_issue_form(body: str, config: BotConfig) -> ParsedApplication:
         if required and not value:
             app.errors.append(f"必填字段为空：{field_def['attributes']['label']}")
 
-    allowed_positions = list(fields["position"].get("attributes", {}).get("options", []))
+    allowed_positions = [config.adjustment_option] + [p.title for p in config.all_positions]
     if app.position_raw and app.position_raw not in allowed_positions:
         app.errors.append("意向官职不在可选列表中，请重新选择。")
     if app.position_raw and config.resolve_target(app.position_raw) is None:

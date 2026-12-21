@@ -55,7 +55,7 @@ def test_position_apply_url_prefills_job_title_and_three_line_template(config: B
     qs = parse_qs(parsed.query)
     assert qs["template"] == ["apply.yml"]
     assert qs["title"] == ["[求官] 臣自荐为户部侍郎"]
-    assert qs["position"] == ["户部侍郎"]  # 必须与 apply.yml 下拉选项逐字一致
+    assert qs["position"] == ["户部侍郎"]  # 必须与文本框中填写的官职名逐字一致
     # 新表单只预填一个字段：三行填空的「臣的投名状」。
     assert set(qs) == {"template", "title", "position", "pitch"}
     pitch = qs["pitch"][0]
