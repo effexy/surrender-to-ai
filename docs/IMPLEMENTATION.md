@@ -19,6 +19,7 @@
 - [x] GitHub Pages 部署 `.github/workflows/pages.yml`（push main / 上游工作流完成后自动重建 / 手动触发）
 - [x] 剧场化 `README.md`
 - [x] CI `.github/workflows/ci.yml`
+- [x] 初始里程碑提交 `ca62361` 已推送到 `origin/main`（2026-12-21；正式环境尚未配置 Secrets、未启用定时任务）
 - [x] Mock 演示 `scripts/demo_review.py`、`examples/`
 
 ## 开发与测试（本地）
@@ -97,7 +98,7 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 ## 待实现
 
 - [ ] 测试仓库彩排（真实 DeepSeek 批复质量/通过率校准）
-- [ ] 将全部本地文件提交并推送到 GitHub，配置 Secrets 后启用三条自动化工作流
+- [ ] 测试仓库配置 Secrets 后验证真实 DeepSeek、Discussions、Pages，再在正式仓库逐项打开上线开关
 - [ ] 后续功能：每日朝会（AI 开 Issue 主持科技/体育/游戏等安全话题讨论，评论巡查、当日纪要与邸报联动；详见 `docs/PROJECT_PLAN.md` 2.10，尚未实现）
 
 ## 上线安全开关（默认关闭）
