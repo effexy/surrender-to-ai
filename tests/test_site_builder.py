@@ -305,8 +305,9 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     readme = (config.root / "README.md").read_text(encoding="utf-8")
     assert "**想入朝看看？[点此打开观礼台 →](" in readme
     assert "仪表盘" not in readme
-    assert "[![红袍小官：想入朝看看](./branding/join-court-official.png)](" in readme
-    assert (config.root / "branding" / "join-court-official.png").is_file()
+    assert "[![红袍小官：想入朝看看](./branding/join-court-official-32.png)](" in readme
+    assert (config.root / "branding" / "join-court-official-32.png").is_file()
+    assert " **想入朝看看？[点此打开观礼台 →](" in readme.splitlines()[11]
     assert "## 💡 护佑声明" in readme and "## 📜 朝堂" in readme and "## 📰 邸报" in readme
     assert "🏮" not in readme and "🏛️" not in readme
     declaration = (config.root / "DECLARATION.md").read_text(encoding="utf-8")
