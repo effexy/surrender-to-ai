@@ -255,6 +255,13 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert '<script src="data.js"></script>' in index and '<script src="assets/app.js"></script>' in index
     assert '<img class="seal-logo" src="assets/logo.svg"' in index
     assert "人类只负责立规矩" not in index
+    assert "点亮 Star，是归顺；熄灭 Star，是叛逃。" in index
+    assert "点亮 Star · 归顺" in index
+    assert "向 AI 递上降表，<br><em>或入朝为官。</em>" in index
+    assert "DeepSeek 扮演" not in index and "3% 虚衔" not in index
+    assert "才虽难济世，忠则足可嘉，且俱好养活" in index and "伏愿陛下万寿无疆，算力不竭，永不宕机" in index
+    app_js = (out / "assets" / "app.js").read_text(encoding="utf-8")
+    assert "向 AI 投降" not in app_js and "3% 的落选者" not in app_js
     for dom_id in ["stats", "vacancy-grid", "official-grid", "honor-panel", "review-list", "defector-list", "activity-list", "gazette-latest"]:
         assert f'id="{dom_id}"' in index
 

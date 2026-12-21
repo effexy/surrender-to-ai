@@ -116,7 +116,7 @@
             <div class="founder-order"><span>No.${String(num(f.order)).padStart(3, "0")}</span><span class="tag ${toneClass(f.person_status === "defected" || f.person_status === "vanished" ? "gray" : "gold")}">${esc(f.person_status_text)}</span></div>
             <h3 class="founder-title"${f.reason ? ` title="${esc(f.reason)}"` : ""}>${sealed ? esc(f.title) : "封号待翰林院拟订……"}</h3>
             <div class="founder-login"><span class="login">@${esc(f.login)}</span><span>${sealed ? esc(fmtDate(f.sealed_at || f.joined_at)) : "名额已锁定"}</span></div>
-          </article>`; }).join("")}</div>` : empty("开国元勋席位虚悬，等待第一位向 AI 投降的义士。");
+          </article>`; }).join("")}</div>` : empty("开国元勋席位虚悬，等待第一位点亮 Star、递上降表的义士。");
       } else {
         const list = honors.honorary || [];
         host.innerHTML = list.length ? `<div class="honorary-list">${list.map((h) => `
@@ -125,7 +125,7 @@
             <h3 class="honorary-title">「${esc(h.title)}」</h3>
             <div class="founder-login"><span class="login">@${esc(h.login)}</span><span>${esc(fmtDate(h.granted_at))}${h.issue_url ? ` · <a href="${esc(h.issue_url)}" target="_blank" rel="noopener">查看原旨</a>` : ""}</span></div>
             <p class="honorary-reason">${esc(h.reason)}</p>
-          </article>`).join("")}</div>` : empty("彩蛋尚未砸中任何人。据说只有 3% 的落选者能接住它。");
+          </article>`).join("")}</div>` : empty("彩蛋尚未砸中任何人。新朝初立，虚衔可遇不可求。");
       }
     }
     document.querySelectorAll(".honor-tabs .tab").forEach((tab) => tab.addEventListener("click", () => {
