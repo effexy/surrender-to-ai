@@ -44,7 +44,7 @@
     const updated = $("#updated-at");
     if (updated) updated.textContent = `账本更新于 ${fmtDateTime(DATA.generated_at)}（北京时间） · 快照 ${fmtDateTime(ov.last_snapshot_at)}`;
 
-    // ① 总览
+    // 今日朝堂
     const stats = [
       { label: "GitHub Star 总数", value: num(ov.stars), unit: "★", foot: "当前公开 Star 快照", cls: "gold" },
       { label: "已登记臣民", value: num(ov.registered_citizens), unit: "人", foot: `仍在册活跃 ${num(ov.active_citizens)} 人`, cls: "" },
@@ -60,7 +60,7 @@
         <p class="stat-foot">${esc(s.foot)}</p>
       </article>`).join("");
 
-    // ② 招贤榜
+    // 招贤榜
     const vacancies = DATA.vacancies || [];
     const openSeats = vacancies.reduce((sum, v) => sum + num(v.remaining), 0);
     $("#vacancy-count").textContent = `空缺 ${openSeats} 席 · ${vacancies.length} 种职位`;
@@ -72,7 +72,7 @@
         <div class="vacancy-foot"><span class="vacancy-rank">${esc(v.rank)} · ${esc(v.tier === "head" ? "主官" : v.tier === "deputy" ? "副官" : "属官")}</span><a class="mini-btn" href="${esc(v.apply_url || DATA.links.apply)}" target="_blank" rel="noopener">申请此职 →</a></div>
       </article>`).join("") : empty("朝班已满，三十六席俱在；仍可通过招贤申请，优异者入候补。");
 
-    // ③ 官员名录
+    // 官员名录
     const officials = DATA.officials || [];
     const depts = DATA.departments || [];
     $("#official-count").textContent = `${officials.length} 人在朝`;
@@ -102,7 +102,7 @@
     $("#official-search").addEventListener("input", (event) => { searchText = event.target.value || ""; renderOfficials(); });
     renderOfficials();
 
-    // ④ 荣誉名录
+    // 荣誉名录
     const honors = DATA.honors || { founders: [], honorary: [], quota: 100, reserved: 0, sealed: 0 };
     $("#founder-count").textContent = `开国元勋 ${num(honors.reserved)} / ${num(honors.quota)}`;
     let honorTab = "founders";
@@ -135,19 +135,40 @@
     }));
     renderHonor();
 
-    // ⑤ 最新批复
+    // 吏部朱批
     const reviews = DATA.recent_reviews || [];
-    $("#review-list").innerHTML = reviews.length ? reviews.map((r) => `
-      <article class="review-card">
-        <div class="review-verdict"><span class="badge ${toneClass(r.tone)}">${esc(r.label)}</span><span class="review-time">${esc(fmtDateTime(r.decided_at))}</span></div>
-        <div class="review-body">
-          <div class="review-meta"><span class="login">@${esc(r.login)}</span><span class="arrow">申请</span><span>${esc(r.requested_position || r.position_title)}</span>${r.total !== null && r.total !== undefined ? `<span>· 吏部评分 ${esc(r.total)}/100</span>` : ""}${r.department ? `<span>· 授 ${esc(r.department)} ${esc(r.position_title)}</span>` : ""}</div>
-          <p class="review-text">${esc(r.edict_excerpt)}</p>
-          ${r.issue_url ? `<a class="review-link" href="${esc(r.issue_url)}" target="_blank" rel="noopener">展开完整朱批 · Issue #${esc(r.issue_number)} →</a>` : ""}
+    const tones = ["gold", "jade", "red", "blue", "purple", "gray"];
+    $("#review-list").innerHTML = reviews.length ? reviews.map((r) => {
+      const verdictTone = tones.includes(r.tone) ? r.tone : "gray";
+      const requested = r.requested_position || r.position_title || "未填志愿";
+      const award = r.department ? `${r.department} · ${r.position_title}${r.rank ? `（${r.rank}）` : ""}` : "";
+      const petition = String(r.application_excerpt || "").trim();
+      const score = r.total !== null && r.total !== undefined ? `<span class="memorial-score">吏部评分 <strong>${esc(r.total)}</strong><span>/100</span></span>` : "";
+      return `
+      <article class="memorial-card verdict-${verdictTone}">
+        <div class="memorial-topline">
+          <span class="memorial-case">吏部案卷 · Issue #${esc(r.issue_number)}</span>
+          <span class="memorial-date">${esc(fmtDateTime(r.decided_at))}</span>
         </div>
-      </article>`).join("") : empty("吏部尚未开堂。第一份求官申请将在这里留下它的朱批。");
+        <div class="memorial-spread">
+          <section class="memorial-side memorial-petition" aria-label="申请方的奏折">
+            <div class="memorial-kicker"><span class="memorial-seal" aria-hidden="true">奏</span><span>申请人 · 奏折</span></div>
+            <div class="memorial-person"><span class="memorial-login">@${esc(r.login)}</span><span class="memorial-intent">求 · ${esc(requested)}</span></div>
+            <blockquote class="memorial-quote">${petition ? esc(petition) : '<span class="memorial-muted">原折未存摘句，请展开 Issue 阅卷。</span>'}</blockquote>
+            <div class="memorial-side-foot">${score}</div>
+          </section>
+          <div class="memorial-fold" aria-hidden="true"><span>批</span></div>
+          <section class="memorial-side memorial-edict" aria-label="吏部尚书的朱批答复">
+            <div class="memorial-kicker"><span class="memorial-seal is-edict" aria-hidden="true">朱</span><span>吏部尚书·AI · 朱批</span><span class="badge ${toneClass(r.tone)}">${esc(r.label)}</span></div>
+            ${award ? `<div class="memorial-award">着授 <strong>${esc(award)}</strong></div>` : ""}
+            <p class="review-text">${esc(r.edict_excerpt)}</p>
+            <div class="memorial-side-foot">${r.issue_url ? `<a class="review-link" href="${esc(r.issue_url)}" target="_blank" rel="noopener">展开完整朱批 · Issue #${esc(r.issue_number)} →</a>` : '<span class="memorial-muted">案卷在册</span>'}</div>
+          </section>
+        </div>
+      </article>`;
+    }).join("") : empty("吏部尚未开堂。第一份求官申请将在这里留下它的朱批。");
 
-    // ⑥ 叛逃榜
+    // 叛逃榜
     const defectors = DATA.defectors || [];
     $("#defector-count").textContent = `${defectors.length} 条记录 · 当前在逃 ${num(ov.current_defectors)} 人`;
     $("#defector-list").innerHTML = defectors.length ? defectors.map((d) => `
@@ -157,11 +178,11 @@
         <div class="defector-right"><span class="badge ${toneClass(d.tone)}">${esc(d.state)}</span></div>
       </div>`).join("") : empty("叛逃榜空空如也。看来 AI 陛下深得人心——或者大家只是忘了取消 Star。");
 
-    // ⑦ 朝堂动态
+    // 朝堂动态
     const activity = DATA.activity || [];
     $("#activity-list").innerHTML = activity.length ? activity.map((a) => `<li class="${toneClass(a.tone)}"><p class="activity-text">${esc(a.text)}</p><span class="activity-time">${esc(fmtDateTime(a.at))} · 北京时间</span></li>`).join("") : '<li class="tone-gray"><p class="activity-text">朝堂初立，四方静默，等待第一位臣民。</p></li>';
 
-    // ⑧ 每日邸报
+    // 每日邸报
     const gaz = DATA.gazettes || { latest: null, archive: [], total: 0 };
     if (gaz.latest) {
       const g = gaz.latest;

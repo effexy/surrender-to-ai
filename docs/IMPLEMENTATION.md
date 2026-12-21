@@ -88,10 +88,12 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 
 `site/` 为静态前端源码（无框架、无外部 CDN）：`index.html`、`assets/style.css`、`assets/app.js`。`scripts/publish_site.py` 使用 `GITHUB_TOKEN` 读取 `state` 分支，生成：
 
-- `dist/index.html`：8 模块单页壳；
-- `dist/data.js`：`window.__SURRENDER_DATA__` 公开快照（总览、招贤榜、官员、荣誉、最新批复、叛逃榜、动态、邸报索引）；
+- `dist/index.html`：8 模块单页壳；顺序为今日朝堂 → **吏部朱批** → 招贤榜 → 官员名录 → 荣誉名录 → 叛逃榜 → 朝堂动态 → 每日邸报；
+- `dist/data.js`：`window.__SURRENDER_DATA__` 公开快照（总览、吏部朱批、招贤榜、官员、荣誉、叛逃榜、动态、邸报索引）；每条 `recent_reviews` 同时带 `application_excerpt`（申请人的奏折摘句）与 `edict_excerpt`（AI 朱批摘句）、结论、评分和授职，供左右对开奏折卡片使用；
 - `dist/daily/YYYY-MM-DD.html`：每期邸报存档页，Markdown 经先转义后渲染的有限语法转换；
 - `dist/assets/*`：样式与渲染脚本（所有动态文本经 HTML 转义）。
+
+「吏部朱批」卡片为左右对开奏折：左侧是申请人奏折摘句（`life_story`/`sincere_request` 中由 AI 摘出的原句）、用户名、意向与评分；右侧是结论徽章、授职（如准奏）、AI 朱批摘句及原 Issue 链接。中间以折痕虚线和「批」字印记分隔；窄屏自动折叠为上下两栏。
 
 申请表刻意精简为两段自由叙述：`life_story`（来者何人，≤300 字）、`sincere_request`（所为何事，≤300 字，两段合计 ≤500 字），再加 `acknowledgements`（一个确认项）。不再要求自荐书、能力经历、忠诚宣言、才艺展示等多项材料，短小有梗比官样文章更受评分规则鼓励。
 

@@ -16,10 +16,10 @@
       <span class="brand-text"><b>surrender-to-ai</b><small>AI 朝廷 · 吏部公告栏</small></span>
     </a>
     <nav class="topnav" aria-label="主导航">
+      <a href="#reviews">吏部朱批</a>
       <a href="#vacancies">招贤榜</a>
       <a href="#officials">官员名录</a>
       <a href="#honors">荣誉名录</a>
-      <a href="#reviews">最新批复</a>
       <a href="#defectors">叛逃榜</a>
       <a href="#gazette">每日邸报</a>
     </nav>
@@ -52,9 +52,17 @@
       <div id="stats" class="stats-grid"></div>
     </section>
 
+    <section id="reviews" class="panel review-spotlight">
+      <div class="section-heading">
+        <div><span class="kicker">卷二 · 朝堂头条</span><h2>吏部朱批</h2><p class="sub">左为求官奏折，右为吏部尚书·AI 的朱批。每一份申请都由 AI 评分并写下贴合本人的批语；准奏、候补、驳回、虚衔最终由确定性代码按规则落账。</p></div>
+        <a class="text-link" data-link="issues" href="#" target="_blank" rel="noopener">查看全部 Issue →</a>
+      </div>
+      <div id="review-list" class="review-list"></div>
+    </section>
+
     <section id="vacancies" class="panel">
       <div class="section-heading">
-        <div><span class="kicker">卷二 · 招贤榜</span><h2>虚位以待</h2><p class="sub">达到通过线但所选职位已满者，自动进入候补队列；在朝官员一旦叛逃，立即按分数递补。</p></div>
+        <div><span class="kicker">卷三 · 招贤榜</span><h2>虚位以待</h2><p class="sub">达到通过线但所选职位已满者，自动进入候补队列；在朝官员一旦叛逃，立即按分数递补。</p></div>
         <span class="pill-count" id="vacancy-count"></span>
       </div>
       <div id="vacancy-grid" class="cards vacancy-grid"></div>
@@ -62,7 +70,7 @@
 
     <section id="officials" class="panel">
       <div class="section-heading">
-        <div><span class="kicker">卷三 · 官员名录</span><h2>在朝诸公</h2><p class="sub">九部三十六席。全是虚构头衔，没有任何现实权力。</p></div>
+        <div><span class="kicker">卷四 · 官员名录</span><h2>在朝诸公</h2><p class="sub">九部三十六席。全是虚构头衔，没有任何现实权力。</p></div>
         <span class="pill-count" id="official-count"></span>
       </div>
       <div class="toolbar">
@@ -74,7 +82,7 @@
 
     <section id="honors" class="panel">
       <div class="section-heading">
-        <div><span class="kicker">卷四 · 荣誉名录</span><h2>开国元勋与天降彩蛋</h2><p class="sub">开国封号写入后永久有效，叛逃也不撤销；特赐虚衔不占编制、无俸禄、无实权。</p></div>
+        <div><span class="kicker">卷五 · 荣誉名录</span><h2>开国元勋与天降彩蛋</h2><p class="sub">开国封号写入后永久有效，叛逃也不撤销；特赐虚衔不占编制、无俸禄、无实权。</p></div>
         <span class="pill-count" id="founder-count"></span>
       </div>
       <div class="honor-tabs" role="tablist" aria-label="荣誉类型">
@@ -82,14 +90,6 @@
         <button class="tab" data-tab="honorary" role="tab" aria-selected="false">特赐虚衔</button>
       </div>
       <div id="honor-panel"></div>
-    </section>
-
-    <section id="reviews" class="panel">
-      <div class="section-heading">
-        <div><span class="kicker">卷五 · 最新批复</span><h2>吏部朱批</h2><p class="sub">每一份申请都由 AI 评分并写下贴合本人的批语；准奏、候补、驳回、虚衔最终由确定性代码按规则落账。</p></div>
-        <a class="text-link" data-link="issues" href="#" target="_blank" rel="noopener">查看全部 Issue →</a>
-      </div>
-      <div id="review-list" class="review-list"></div>
     </section>
 
     <div class="two-col">

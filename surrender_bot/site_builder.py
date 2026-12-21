@@ -318,6 +318,13 @@ def build_site_data(
             }.get(str(status), "gray")
             excerpt = _excerpt(str(rec.get("edict", "")))
             decided_at = rec.get("decided_at")
+        application_excerpt = str(rec.get("memorial_quote") or "").strip()
+        if not application_excerpt:
+            application_excerpt = (
+                "原候补者依序递补，无须再上奏折。"
+                if succession
+                else "原折未存摘句，请展开 Issue 阅卷。"
+            )
         reviews.append(
             {
                 "issue_number": rec.get("issue_number"),
@@ -328,8 +335,10 @@ def build_site_data(
                 "requested_position": str(rec.get("target_raw", "")),
                 "position_title": str(office.get("title") or rec.get("target_raw") or ""),
                 "department": str(office.get("department", "")),
+                "rank": str(office.get("rank", "")),
                 "total": rec.get("total"),
                 "decided_at": decided_at,
+                "application_excerpt": application_excerpt,
                 "edict_excerpt": excerpt,
                 "issue_url": f"{repo_url}/issues/{rec.get('issue_number')}" if rec.get("issue_number") else None,
             }

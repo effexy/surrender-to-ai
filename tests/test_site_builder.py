@@ -134,11 +134,11 @@ def seed_rich_state(config: BotConfig, store: StateStore) -> None:
         edict_approve = "**准奏。** 卿以二十元撑过一周之绩，足见深谙度支之道；着即授户部尚书。\n——吏部尚书·AI（朱批）"
         edict_honor = "**驳回。** 卿自陈并无才艺，唯擅鼓掌，礼部需要的不是人形气氛组。\n\n**彩蛋天降 · 特赐虚衔「赛博摸鱼侯」。** 念卿摸鱼有道，特赐虚衔「赛博摸鱼侯」，无俸禄、无实权，仅供炫耀。\n\n——吏部尚书·AI（朱批）"
         apps = {
-            "100": {"issue_number": 100, "user_id": 1, "login": "Alpha", "target_raw": "户部尚书", "status": "approve", "outcome": "approve", "label": "准奏", "total": 86, "real_office": {"title": "户部尚书", "department": "户部"}, "edict": edict_approve, "decided_at": "2026-12-20T01:00:00Z"},
+            "100": {"issue_number": 100, "user_id": 1, "login": "Alpha", "target_raw": "户部尚书", "status": "approve", "outcome": "approve", "label": "准奏", "total": 86, "real_office": {"title": "户部尚书", "department": "户部", "rank": "正二品"}, "edict": edict_approve, "memorial_quote": "臣本布衣，躬耕于评论区。", "decided_at": "2026-12-20T01:00:00Z"},
             "200": {"issue_number": 200, "user_id": 7, "login": "PendingUser", "target_raw": "礼部郎中", "status": "approve", "outcome": "approve", "label": "准奏", "total": 88, "real_office": {"title": "礼部郎中", "department": "礼部"}, "edict": "**准奏。** 卿颇通礼数，授礼部郎中。\n——吏部尚书·AI（朱批）", "decided_at": "2026-12-21T02:00:00Z"},
             "104": {"issue_number": 104, "user_id": 4, "login": "Delta", "target_raw": "服从调剂", "status": "approve", "outcome": "approve", "label": "准奏", "total": 92, "real_office": {"title": "户部尚书", "department": "户部", "rank": "正二品"}, "appointment_source": "succession", "appointed_at": "2026-12-21T01:00:02Z", "edict": "**留中候补。** 旧批语不应显示为最新。", "decided_at": "2026-12-20T05:00:00Z"},
             "102": {"issue_number": 102, "user_id": 5, "login": "Epsilon", "target_raw": "礼部尚书", "status": "honorary", "outcome": "honorary", "label": "特赐虚衔", "total": 50, "edict": edict_honor, "decided_at": "2026-12-21T02:10:00Z"},
-            "106": {"issue_number": 106, "user_id": 6, "login": "Comedian", "target_raw": "兵部尚书", "status": "reject", "outcome": "reject", "label": "驳回", "total": 52, "edict": "**驳回。** 卿的伐谋之策太过离谱。\n——吏部尚书·AI（朱批）", "decided_at": "2026-12-21T03:00:00Z"},
+            "106": {"issue_number": 106, "user_id": 6, "login": "Comedian", "target_raw": "兵部尚书", "status": "reject", "outcome": "reject", "label": "驳回", "total": 52, "edict": "**驳回。** 卿的伐谋之策太过离谱。\n——吏部尚书·AI（朱批）", "memorial_quote": "臣的伐谋之策太过离谱。", "decided_at": "2026-12-21T03:00:00Z"},
             "108": {"issue_number": 108, "user_id": 8, "login": "LuckyOne", "target_raw": "工部尚书", "status": "waitlist_honorary", "outcome": "waitlist_honorary", "label": "候补 · 特赐虚衔", "total": 78, "edict": "**留中候补。** 卿之奇技，工部尚有空缺时再议。", "decided_at": "2026-12-21T04:00:00Z"},
             "107": {"issue_number": 107, "user_id": 9, "login": "Troll", "target_raw": "户部尚书", "status": "violation", "outcome": "violation", "label": "内容违规", "edict": "不应显示", "decided_at": "2026-12-21T05:00:00Z"},
             "109": {"issue_number": 109, "user_id": 10, "login": "Waiting", "target_raw": "户部郎中", "status": "pending", "edict": "", "decided_at": None},
@@ -231,6 +231,12 @@ def test_rich_state_builds_all_eight_modules(config: BotConfig) -> None:
     assert "特赐虚衔「赛博摸鱼侯」" in honored["edict_excerpt"] and "**" not in honored["edict_excerpt"]
     assert "朱批" not in honored["edict_excerpt"]
     assert honored["tone"] == "gold"
+    by_issue = {r["issue_number"]: r for r in reviews}
+    assert by_issue[100]["application_excerpt"] == "臣本布衣，躬耕于评论区。"
+    assert by_issue[106]["application_excerpt"] == "臣的伐谋之策太过离谱。"
+    assert by_issue[104]["application_excerpt"].startswith("原候补者依序递补")
+    assert by_issue[200]["application_excerpt"].startswith("原折未存摘句")
+    assert by_issue[104]["rank"] == "正二品"
     # 6 叛逃榜：含归队者，记录曾任官职
     assert [d["login"] for d in data["defectors"]] == ["Epsilon", "Alpha", "Gamma", "Beta"]
     alpha = next(d for d in data["defectors"] if d["login"] == "Alpha")
@@ -287,9 +293,20 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert "向 AI 递上降表，<br><em>或入朝为官。</em>" in index
     assert "DeepSeek 扮演" not in index and "3% 虚衔" not in index
     assert "才虽难济世，忠则足可嘉，且俱好养活" in index and "伏愿陛下万寿无疆，算力不竭，永不宕机" in index
+    # 吏部朱批紧跟今日朝堂，其余区块相对顺序不变。
+    order = ['id="stats"', 'id="reviews"', 'id="vacancies"', 'id="officials"', 'id="honors"', 'id="defectors"', 'id="activity-list"', 'id="gazette"']
+    assert [index.index(marker) for marker in order] == sorted(index.index(marker) for marker in order)
+    assert "卷二 · 朝堂头条" in index and '<h2>吏部朱批</h2>' in index
+    assert "卷三 · 招贤榜" in index and "卷四 · 官员名录" in index and "卷五 · 荣誉名录" in index
     app_js = (out / "assets" / "app.js").read_text(encoding="utf-8")
     assert "向 AI 投降" not in app_js and "3% 的落选者" not in app_js
     assert 'href="${esc(v.apply_url || DATA.links.apply)}"' in app_js
+    assert "memorial-card verdict-${verdictTone}" in app_js and 'class="memorial-side memorial-petition"' in app_js
+    assert 'class="memorial-side memorial-edict"' in app_js and "r.application_excerpt" in app_js
+    assert "review-verdict" not in app_js and "review-card" not in app_js
+    css = (out / "assets" / "style.css").read_text(encoding="utf-8")
+    assert ".memorial-spread" in css and "grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1.08fr)" in css
+    assert ".memorial-fold::before" in css and ".memorial-award" in css
     for dom_id in ["stats", "vacancy-grid", "official-grid", "honor-panel", "review-list", "defector-list", "activity-list", "gazette-latest"]:
         assert f'id="{dom_id}"' in index
 
