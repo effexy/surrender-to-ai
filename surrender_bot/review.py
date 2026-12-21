@@ -167,11 +167,11 @@ def _check_public_text(text: str, *, field_name: str, allow_empty: bool = False)
     return value
 
 
-_SCAFFOLD_HINT_MARKERS = ("此处补充", "选填，可删", "此职差事", "把括号里的提示替换", "纯属整活")
+_SCAFFOLD_HINT_MARKERS = ("此处补充", "选填，可删", "此职差事", "把括号里的提示替换", "把横线换成", "纯属整活")
 
 
 def strip_scaffold_text(value: str) -> str:
-    """剔除仪表盘预填的表格底纹（【小标题】、括号内提示、空的「第一把火：」、忠诚宣言填空线）。
+    """剔除仪表盘预填的表格底纹（【小标题】、括号内提示、未填写的横线占位句）。
 
     只删除模板自带行，不改动申请人填写的实质正文，也不改写其措辞。
     """
@@ -194,22 +194,19 @@ def strip_scaffold_text(value: str) -> str:
 
 def cleaned_application_fields(application: ParsedApplication) -> dict[str, str]:
     data = application.as_application_json()
-    for key in ("manifesto", "qualifications", "loyalty", "extras"):
-        data[key] = strip_scaffold_text(data[key])
+    data["pitch"] = strip_scaffold_text(data["pitch"])
     return data
 
 
 def fallback_memorial_quote(application: ParsedApplication, max_chars: int = 72) -> str:
     """当模型未给出奏折摘句时，从剔除预填底纹后的正文中确定性截取第一段。"""
     cleaned = cleaned_application_fields(application)
-    for value in (cleaned["manifesto"], cleaned["qualifications"], cleaned["extras"], cleaned["loyalty"]):
-        normalized = " ".join(value.split()).strip()
-        if not normalized:
-            continue
-        if len(normalized) <= max_chars:
-            return normalized
-        return normalized[: max_chars - 1].rstrip() + "…"
-    return ""
+    normalized = " ".join(cleaned["pitch"].split()).strip()
+    if not normalized:
+        return ""
+    if len(normalized) <= max_chars:
+        return normalized
+    return normalized[: max_chars - 1].rstrip() + "…"
 
 
 def memorial_quote_is_verbatim(quote: str, application: ParsedApplication) -> bool:
@@ -218,7 +215,7 @@ def memorial_quote_is_verbatim(quote: str, application: ParsedApplication) -> bo
         return re.sub(r"[\W_]+", "", text, flags=re.UNICODE)
 
     cleaned = cleaned_application_fields(application)
-    haystack = normalize("".join((cleaned["manifesto"], cleaned["qualifications"], cleaned["loyalty"], cleaned["extras"])))
+    haystack = normalize(cleaned["pitch"])
     parts = [normalize(part) for part in re.split(r"…+|\.{3,}|⋯+", quote)]
     parts = [part for part in parts if part]
     return bool(parts) and bool(haystack) and all(part in haystack for part in parts)

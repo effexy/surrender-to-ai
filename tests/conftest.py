@@ -16,17 +16,11 @@ def config() -> BotConfig:
 
 DEFAULT_FIELDS: dict[str, str] = {
     "position": "户部尚书",
-    "manifesto": (
-        "臣本布衣，躬耕于评论区，终日与显卡账单相看泪眼。若蒙陛下不弃，使臣掌户部，"
-        "臣必先彻查每一枚 Token 的去向：为何炼丹炉一开，预算便如黄河之水天上来？"
-        "臣主张开源节流：节流者，砍掉其他部门的下午茶算力；开源者，把臣的咖啡钱也列入研发支出。"
+    "pitch": (
+        "臣本布衣，躬耕于评论区，终日与显卡账单相看泪眼。曾任寝室财政大臣三年，"
+        "精通在月末用二十元撑过一周，并能在 GPU 报警时面不改色。若蒙陛下不弃，使臣掌户部，"
+        "臣必先彻查每一枚 Token 的去向；再把臣的咖啡钱列入研发支出——脸皮之厚，堪当大任。"
     ),
-    "qualifications": (
-        "曾任寝室财政大臣三年，精通在月末用二十元撑过一周；对“余额不足”四字有深刻而沉痛的体会，"
-        "并能在 GPU 报警时保持面部平静。"
-    ),
-    "loyalty": "愿以臣有限之算力，换陛下无限之江山。",
-    "extras": "附：本人为前公司写的三封辞职信，文采斐然，每一封都被批准了。",
 }
 
 CHECKED = "[X]"
@@ -55,8 +49,6 @@ def render_issue_body(
             blocks.append("\n".join(lines))
         else:
             value = values.get(field_id, "")
-            if value == "" and field_id == "extras":
-                value = "_No response_"
             blocks.append(f"### {label}\n\n{value}")
     return "\n\n".join(blocks) + "\n"
 

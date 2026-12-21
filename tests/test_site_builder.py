@@ -46,7 +46,7 @@ def test_empty_state_is_graceful(config: BotConfig) -> None:
     assert data["links"]["apply"] == f"https://github.com/{REPO}/issues/new?template=apply.yml"
 
 
-def test_position_apply_url_prefills_job_title_and_structured_templates(config: BotConfig) -> None:
+def test_position_apply_url_prefills_job_title_and_three_line_template(config: BotConfig) -> None:
     position = config.position_by_title("户部侍郎")
     url = build_position_apply_url(REPO, position)
     parsed = urlparse(url)
@@ -54,21 +54,21 @@ def test_position_apply_url_prefills_job_title_and_structured_templates(config: 
     assert parsed.path == f"/{REPO}/issues/new"
     qs = parse_qs(parsed.query)
     assert qs["template"] == ["apply.yml"]
-    assert qs["title"] == ["[求官] 户部侍郎自荐"]
+    assert qs["title"] == ["[求官] 臣自荐为户部侍郎"]
     assert qs["position"] == ["户部侍郎"]  # 必须与 apply.yml 下拉选项逐字一致
-    manifesto = qs["manifesto"][0]
-    assert "【臣的江湖人设】" in manifesto and "【上任后的三把火】" in manifesto
-    assert "【为何申请户部·户部侍郎】" in manifesto
-    assert position.summary in manifesto and position.rank in manifesto
-    assert "第一把火：" in manifesto and "第三把火：" in manifesto
-    qualifications = qs["qualifications"][0]
-    assert "【拿得出手的本事】" in qualifications and "（此处补充" in qualifications
-    assert qs["loyalty"] == ["臣愿为陛下＿＿＿＿，虽＿＿＿＿不辞。"]
+    # 新表单只预填一个字段：三行填空的「臣的投名状」。
+    assert set(qs) == {"template", "title", "position", "pitch"}
+    pitch = qs["pitch"][0]
+    assert len(pitch.splitlines()) == 5
+    assert pitch.startswith("【臣的投名状】\n臣，＿＿")
+    assert f"请为陛下掌管户部·户部侍郎。" in pitch
+    assert "上任第一把火：＿＿" in pitch and "若陛下不准，臣就：＿＿" in pitch
+    assert "把横线换成你的话" in pitch
     encoded = parsed.query
-    assert len(url) < 6000 and " " not in encoded and "\n" not in encoded
+    assert len(url) < 2000 and " " not in encoded and "\n" not in encoded
     # 不同职位模板不同
     other = build_position_prefill(config.position_by_title("礼部尚书"))
-    assert "礼部尚书" in other["manifesto"] and "礼部尚书" in other["title"]
+    assert "礼部尚书" in other["pitch"] and "礼部尚书" in other["title"] and len(other) == 3
 
 
 def test_markdown_renderer_escapes_raw_html_and_supports_gazette_syntax() -> None:
@@ -208,7 +208,7 @@ def test_rich_state_builds_all_eight_modules(config: BotConfig) -> None:
     for v in data["vacancies"]:
         qs = parse_qs(urlparse(v["apply_url"]).query)
         assert qs["template"] == ["apply.yml"] and qs["position"] == [v["title"]]
-        assert v["title"] in qs["manifesto"][0] and qs["title"] == [f"[求官] {v['title']}自荐"]
+        assert v["title"] in qs["pitch"][0] and qs["title"] == [f"[求官] 臣自荐为{v['title']}"]
     # 3 官员名录
     assert {(o["login"], o["title"], o["department"], o["source"]) for o in data["officials"]} == {
         ("Delta", "户部尚书", "户部", "succession"),

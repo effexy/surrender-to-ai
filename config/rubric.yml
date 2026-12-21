@@ -143,11 +143,9 @@ limits:
   in_office_officials_may_reapply: false
   defected_former_officials_may_reapply_after_return: true
   duplicate_body_hash_policy: "do not re-review while previous decision is final"
-  max_manifesto_chars: 1200
-  max_qualifications_chars: 500
-  max_loyalty_chars: 80
-  max_extras_chars: 500
-  max_application_total_chars: 2600
+  # 申请表只保留一段「求官宣言」：少填、好玩、短小精悍。
+  max_pitch_chars: 500
+  max_application_total_chars: 500
 
 edict_style:
   language: "match the applicant's main language; Chinese is primary"

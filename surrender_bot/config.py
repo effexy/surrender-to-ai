@@ -175,10 +175,7 @@ class BotConfig:
             raise ConfigError("rubric.yml 维度满分之和必须等于 dimensions_total")
         limits = self.rubric["limits"]
         for key in (
-            "max_manifesto_chars",
-            "max_qualifications_chars",
-            "max_loyalty_chars",
-            "max_extras_chars",
+            "max_pitch_chars",
             "max_application_total_chars",
         ):
             if not isinstance(limits.get(key), int) or limits[key] <= 0:

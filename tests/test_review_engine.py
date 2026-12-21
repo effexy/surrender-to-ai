@@ -99,36 +99,35 @@ def test_scaffold_prefill_is_stripped_before_scoring_and_quote_check(config: Bot
     from surrender_bot.site_builder import build_position_prefill
 
     prefill = build_position_prefill(config.position_by_title("户部尚书"))
-    manifesto = prefill["manifesto"]
-    manifesto = manifesto.replace("（此处补充：一两句话介绍自己，可自嘲、可吹牛）", "臣本布衣，躬耕于评论区，终日与显卡账单相看泪眼。")
-    manifesto = manifesto.replace("（此处补充：你为什么适合这个职位，或为什么非你不可）", "臣掌过寝室财政，月末二十元可撑一周。")
-    manifesto = manifesto.replace("第一把火：", "第一把火：彻查每一枚 Token 的去向。")
-    manifesto = manifesto.replace("第二把火：", "第二把火：把咖啡钱列入研发支出。")
-    qualifications = prefill["qualifications"].replace("（此处补充：能力、经历、才艺，可具体、可整活）", "曾任寝室财政大臣三年，GPU 报警而面不改色。")
-    loyalty = "愿以臣有限之算力，换陛下无限之江山。"
-    app = make_application(config, {"position": "户部尚书", "manifesto": manifesto, "qualifications": qualifications, "loyalty": loyalty, "extras": ""})
+    pitch = prefill["pitch"]
+    assert len(pitch.splitlines()) == 5 and prefill["position"] == "户部尚书"
+    filled = (
+        pitch.replace("臣，＿＿＿＿＿＿＿＿＿＿，请为陛下掌管", "臣，一名靠咖啡续命的程序员，请为陛下掌管")
+        .replace("上任第一把火：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿", "上任第一把火：彻查每一枚 Token 的去向，顺便把咖啡钱列入研发支出。")
+        .replace("若陛下不准，臣就：＿＿＿＿＿＿＿＿＿＿＿＿＿＿", "若陛下不准，臣就：回评论区继续摸鱼，并每天来问一次。")
+    )
+    assert "＿" not in filled
+    app = make_application(config, {"position": "户部尚书", "pitch": filled})
     cleaned = cleaned_application_fields(app)
-    assert "【臣的江湖人设】" not in cleaned["manifesto"] and "此处补充" not in cleaned["manifesto"]
-    assert "此职差事" not in cleaned["manifesto"] and "臣愿为陛下＿" not in cleaned["loyalty"]
-    assert "臣本布衣，躬耕于评论区" in cleaned["manifesto"] and "第一把火：彻查每一枚 Token 的去向。" in cleaned["manifesto"]
-    assert "第二把火：把咖啡钱列入研发支出。" in cleaned["manifesto"]
-    assert "第三把火：" not in cleaned["manifesto"]  # 未填写的空白把火被剔除
-    assert "曾任寝室财政大臣三年" in cleaned["qualifications"] and "拿得出手" not in cleaned["qualifications"]
-    assert fallback_memorial_quote(app).startswith("臣本布衣，躬耕于评论区")
+    assert "【臣的投名状】" not in cleaned["pitch"] and "把横线换成" not in cleaned["pitch"] and "＿" not in cleaned["pitch"]
+    assert cleaned["pitch"].splitlines() == [
+        "臣，一名靠咖啡续命的程序员，请为陛下掌管户部·户部尚书。",
+        "上任第一把火：彻查每一枚 Token 的去向，顺便把咖啡钱列入研发支出。",
+        "若陛下不准，臣就：回评论区继续摸鱼，并每天来问一次。",
+    ]
+    assert fallback_memorial_quote(app).startswith("臣，一名靠咖啡续命的程序员")
 
-    llm = MockLLM([approve_payload(memorial_quote="【臣的江湖人设】")])  # 模型误摘模板标题
+    llm = MockLLM([approve_payload(memorial_quote="【臣的投名状】")])  # 模型误摘模板标题
     engine = ReviewEngine(config, llm, roll_source=fail_roll)
     result = engine.review(app, make_applicant(), snapshot(config))
     prompt = llm.calls[0].messages[0]["content"]
-    assert "（此处补充" not in prompt and "（此职差事" not in prompt and "臣愿为陛下＿" not in prompt
-    assert "臣本布衣，躬耕于评论区" in prompt and "第一把火：彻查每一枚 Token 的去向。" in prompt
-    assert result.raw.memorial_quote.startswith("臣本布衣，躬耕于评论区")
-    assert "【臣的江湖人设】" not in result.raw.memorial_quote
+    assert "（把横线换成你的话" not in prompt and "臣，＿＿" not in prompt
+    assert "臣，一名靠咖啡续命的程序员" in prompt and "上任第一把火：彻查每一枚 Token 的去向" in prompt
+    assert result.raw.memorial_quote.startswith("臣，一名靠咖啡续命的程序员")
+    assert "【臣的投名状】" not in result.raw.memorial_quote
     # 完全没填的纯模板正文会被清空，AI 不会把预填提示当申请内容。
-    untouched = make_application(config, {"position": "户部尚书", **{k: prefill[k] for k in ("manifesto", "qualifications", "loyalty")}})
-    assert cleaned_application_fields(untouched)["manifesto"] == ""
-    assert cleaned_application_fields(untouched)["qualifications"] == ""
-    assert cleaned_application_fields(untouched)["loyalty"] == ""
+    untouched = make_application(config, {"position": "户部尚书", "pitch": prefill["pitch"]})
+    assert cleaned_application_fields(untouched)["pitch"] == ""
 
 
 def test_reject_and_lottery_miss_roll_boundary(config: BotConfig) -> None:

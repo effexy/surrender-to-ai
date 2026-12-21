@@ -18,45 +18,21 @@ from .state_store import StateSnapshot
 REVIEW_STATUSES = {"approve", "waitlist", "waitlist_honorary", "reject", "honorary"}
 WEEKDAYS_CN = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
-# 仪表盘「申请此职」带入 Issue Form 的填空骨架。审核时会由 strip_scaffold_text 剔除提示语。
-LOYALTY_PREFILL = "臣愿为陛下＿＿＿＿，虽＿＿＿＿不辞。"
-
-
 def build_position_prefill(position: Position) -> dict[str, str]:
-    """为某个空缺职位生成申请表单的预填字段（键名对应 apply.yml 的字段 id）。"""
-    manifesto = "\n".join(
+    """为某个空缺职位生成一段「三行填空」的求官宣言（键名对应 apply.yml 的字段 id）。"""
+    pitch = "\n".join(
         [
-            "【填写说明】",
-            "（把括号里的提示替换成你的正文，保留格式小标题即可）",
-            "",
-            "【臣的江湖人设】",
-            "（此处补充：一两句话介绍自己，可自嘲、可吹牛）",
-            "",
-            f"【为何申请{position.department_name}·{position.title}】",
-            f"（此职差事：{position.title}，{position.rank}。{position.summary}）",
-            "（此处补充：你为什么适合这个职位，或为什么非你不可）",
-            "",
-            "【上任后的三把火】",
-            "第一把火：",
-            "第二把火：",
-            "第三把火：",
-        ]
-    )
-    qualifications = "\n".join(
-        [
-            "【拿得出手的本事】",
-            "（此处补充：能力、经历、才艺，可具体、可整活）",
-            "",
-            "【拿不出手但很自信的部分】",
-            "（选填，可删；纯属整活）",
+            "【臣的投名状】",
+            f"臣，＿＿＿＿＿＿＿＿＿＿，请为陛下掌管{position.department_name}·{position.title}。",
+            "上任第一把火：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿",
+            "若陛下不准，臣就：＿＿＿＿＿＿＿＿＿＿＿＿＿＿",
+            "（把横线换成你的话：先说你是谁，再说上任第一把火，最后说陛下不准你咋办；越离谱越好）",
         ]
     )
     return {
-        "title": f"[求官] {position.title}自荐",
+        "title": f"[求官] 臣自荐为{position.title}",
         "position": position.title,
-        "manifesto": manifesto,
-        "qualifications": qualifications,
-        "loyalty": LOYALTY_PREFILL,
+        "pitch": pitch,
     }
 
 

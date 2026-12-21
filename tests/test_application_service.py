@@ -156,13 +156,13 @@ def test_invalid_form_is_closed_with_helpful_comment_and_no_llm_call() -> None:
     prepare_issue(fake, 7)
     llm = MockLLM([])
     service, store = make_service(config, fake, llm)
-    bad_body = render_issue_body(config, {"loyalty": ""})
+    bad_body = render_issue_body(config, {"pitch": ""})
     event = event_for(config, body=bad_body)
     first = service.handle_issue_event(event)
     assert first.status == "form_invalid"
     assert llm.call_count == 0
     assert len(fake.comments[7]) == 1
-    assert "表单有误" in fake.comments[7][0]["body"] and "忠诚宣言" in fake.comments[7][0]["body"]
+    assert "表单有误" in fake.comments[7][0]["body"] and "求官宣言" in fake.comments[7][0]["body"]
     assert fake.issue_active[7]["state"] == "closed"
     assert "表单有误" in fake.issue_active[7]["labels"]
     assert store.read().get_json("applications.json")["by_issue"] == {}

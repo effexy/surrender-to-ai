@@ -15,11 +15,9 @@ _CHECKBOX_RE = re.compile(r"^\s*[-*]\s*\[([ xX])\]\s+(.*\S)\s*$")
 _NO_RESPONSE = "_No response_"
 
 TEXT_FIELD_LIMITS = {
-    "manifesto": "max_manifesto_chars",
-    "qualifications": "max_qualifications_chars",
-    "loyalty": "max_loyalty_chars",
-    "extras": "max_extras_chars",
+    "pitch": "max_pitch_chars",
 }
+FORM_SECTIONS = ("position", "pitch", "acknowledgements")
 
 
 @dataclass
@@ -31,10 +29,7 @@ class Acknowledgement:
 @dataclass
 class ParsedApplication:
     position_raw: str = ""
-    manifesto: str = ""
-    qualifications: str = ""
-    loyalty: str = ""
-    extras: str = ""
+    pitch: str = ""
     acknowledgements: list[Acknowledgement] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -44,14 +39,8 @@ class ParsedApplication:
         return not self.errors
 
     def as_application_json(self) -> dict[str, str]:
-        """只包含申请正文四字段与意向，不包含任何内部信息。"""
-        return {
-            "position_raw": self.position_raw,
-            "manifesto": self.manifesto,
-            "qualifications": self.qualifications,
-            "loyalty": self.loyalty,
-            "extras": self.extras,
-        }
+        """只包含意向与一段求官宣言，不包含任何内部信息。"""
+        return {"position_raw": self.position_raw, "pitch": self.pitch}
 
     def all_acknowledged(self) -> bool:
         return bool(self.acknowledgements) and all(a.checked for a in self.acknowledgements)
@@ -116,14 +105,7 @@ def parse_issue_form(body: str, config: BotConfig) -> ParsedApplication:
     if duplicates:
         app.errors.append("表单格式异常：检测到重复字段标题，请重新通过 Issue Form 提交。")
 
-    for field_id in (
-        "position",
-        "manifesto",
-        "qualifications",
-        "loyalty",
-        "extras",
-        "acknowledgements",
-    ):
+    for field_id in FORM_SECTIONS:
         if field_id not in sections:
             app.errors.append(f"表单缺少字段：{fields.get(field_id, {}).get('attributes', {}).get('label', field_id)}")
 
@@ -131,19 +113,16 @@ def parse_issue_form(body: str, config: BotConfig) -> ParsedApplication:
         return app
 
     raw_values: dict[str, str] = {}
-    for field_id in ("position", "manifesto", "qualifications", "loyalty", "extras"):
+    for field_id in ("position", "pitch"):
         cleaned = sanitize_untrusted_text("\n".join(sections[field_id]))
         raw_values[field_id] = "" if cleaned == _NO_RESPONSE else cleaned
 
     app.position_raw = raw_values["position"]
-    app.manifesto = raw_values["manifesto"]
-    app.qualifications = raw_values["qualifications"]
-    app.loyalty = raw_values["loyalty"]
-    app.extras = raw_values["extras"]
+    app.pitch = raw_values["pitch"]
     app.acknowledgements = _parse_checkboxes("\n".join(sections["acknowledgements"]))
 
     # ---- 必填与格式 ----
-    for field_id in ("position", "manifesto", "qualifications", "loyalty"):
+    for field_id in ("position", "pitch"):
         field_def = fields[field_id]
         required = bool(field_def.get("validations", {}).get("required", False))
         value = raw_values[field_id]
@@ -163,7 +142,7 @@ def parse_issue_form(body: str, config: BotConfig) -> ParsedApplication:
         if len(value) > limit:
             app.errors.append(f"{fields[field_id]['attributes']['label']}超过 {limit} 字上限（当前 {len(value)} 字）。")
 
-    text_total = sum(len(raw_values[k]) for k in TEXT_FIELD_LIMITS)
+    text_total = len(app.pitch)
     max_total = int(limits["max_application_total_chars"])
     if text_total > max_total:
         app.errors.append(f"申请正文总字数超过上限 {max_total}（当前 {text_total}）。")

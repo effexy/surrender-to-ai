@@ -93,7 +93,9 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 - `dist/daily/YYYY-MM-DD.html`：每期邸报存档页，Markdown 经先转义后渲染的有限语法转换；
 - `dist/assets/*`：样式与渲染脚本（所有动态文本经 HTML 转义）。
 
-招贤榜每个空缺职位的「申请此职」使用专属 `apply_url`，按 GitHub Issue Form 的字段 `id` 预填：`template=apply.yml`、`title`、`position`（精确匹配下拉选项）、`manifesto`、`qualifications`、`loyalty`。预填骨架会带入该职位的部门、品级与职责简介，申请人只需替换括号提示并补全「三把火」。审核前 `review.py` 的 `strip_scaffold_text` / `cleaned_application_fields` 会剔除模板小标题、括号提示、空的把火条目与未填写的忠诚宣言占位线，AI 不会把表格底纹当成申请内容，奏折摘录也不会摘到提示语。
+申请表刻意精简为三个区块：`position`（想当什么官）、`pitch`（求官宣言，最多 500 字）、`acknowledgements`（一个确认项）。不再要求自荐书、能力经历、忠诚宣言、才艺展示等多项材料，短小有梗比官样文章更受评分规则鼓励。
+
+招贤榜每个空缺职位的「申请此职」使用专属 `apply_url`，按 GitHub Issue Form 的字段 `id` 预填：`template=apply.yml`、`title`（`[求官] 臣自荐为某官`）、`position`（精确匹配下拉选项）、`pitch`（五行的三行填空投名状：你是谁、上任第一把火、陛下不准你咋办）。审核前 `review.py` 的 `strip_scaffold_text` / `cleaned_application_fields` 会剔除 `【臣的投名状】` 标题、括号填写提示与没有填完的横线占位句，AI 不会把表格底纹当成申请内容，奏折摘录也不会摘到提示语。
 
 部署：仓库 **Settings → Pages → Build and deployment → Source 选择 GitHub Actions**，之后 `Deploy dashboard` 会在 push main 或 Review/Snapshot/Gazette 工作流成功后自动构建部署。默认地址 `https://effexy.github.io/surrender-to-ai/`。
 
