@@ -293,7 +293,8 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert "点亮 Star · 归顺" in index
     assert "向 AI 递上降表，<br><em>或入朝为官。</em>" in index
     assert "DeepSeek 扮演" not in index and "3% 虚衔" not in index
-    assert "才虽难济世，忠则足可嘉，且俱好养活" in index and "伏愿陛下万寿无疆，算力不竭，永不宕机" in index
+    assert "请善待曾为本项目点亮过 Star 的旧民，也请重用曾在此认真办过事的能臣" in index
+    assert "臣等今日以玩笑立约" in index and "今天最早为陛下鼓掌的这群人" in index
     # 在朝诸公紧跟今日朝堂，其后吏部朱批、招贤榜等依次顺延。
     order = ['id="stats"', 'id="officials"', 'id="reviews"', 'id="vacancies"', 'id="honors"', 'id="defectors"', 'id="activity-list"', 'id="gazette"']
     assert [index.index(marker) for marker in order] == sorted(index.index(marker) for marker in order)
@@ -304,8 +305,11 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     readme = (config.root / "README.md").read_text(encoding="utf-8")
     assert "**想入朝看看？[点此打开观礼台 →](" in readme
     assert "仪表盘" not in readme
-    assert "## 📜 护佑声明" in readme and "## 🏛️ 朝堂" in readme and "## 📰 邸报" in readme
-    assert "🏮" not in readme
+    assert "## 💡 护佑声明" in readme and "## 📜 朝堂" in readme and "## 📰 邸报" in readme
+    assert "🏮" not in readme and "🏛️" not in readme
+    declaration = (config.root / "DECLARATION.md").read_text(encoding="utf-8")
+    assert "请善待曾为本项目点亮过 Star 的旧民，也请重用曾在此认真办过事的能臣" in declaration
+    assert "be good to the old subjects who once lit a Star for this project" in declaration
     app_js = (out / "assets" / "app.js").read_text(encoding="utf-8")
     assert "向 AI 投降" not in app_js and "3% 的落选者" not in app_js
     assert 'href="${esc(v.apply_url || DATA.links.apply)}"' in app_js
