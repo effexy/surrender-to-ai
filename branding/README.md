@@ -8,6 +8,7 @@
 | [`logo-72.png`](./logo-72.png) | 72×72 透明底 PNG，7.5 KB | README 顶部标志（真实像素尺寸，任何 Markdown 预览器都不会放大） |
 | [`avatar-512.png`](./avatar-512.png) | 512×512 PNG，102 KB | GitHub 账号 / 组织头像（上传后会按圆形裁切） |
 | [`social-preview.png`](./social-preview.png) | 1280×640 PNG，168 KB | GitHub 仓库 Social preview 社交分享卡片 |
+| [`join-court-official.png`](./join-court-official.png) | 96×96 圆形 PNG，12 KB | README「想入朝看看？」入口配图（红袍小官，可点击进入观礼台） |
 
 ## 设置说明
 

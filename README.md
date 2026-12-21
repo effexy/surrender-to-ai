@@ -9,7 +9,9 @@
 [![点亮 Star · 归顺](https://img.shields.io/badge/%E2%98%85%20%E7%82%B9%E4%BA%AE%20Star%20%C2%B7%20%E5%BD%92%E9%A1%BA-c63a2c?style=for-the-badge)](https://github.com/effexy/surrender-to-ai)
 [![递交求官申请](https://img.shields.io/badge/%F0%9F%93%9C%20%E9%80%92%E4%BA%A4%E6%B1%82%E5%AE%98%E7%94%B3%E8%AF%B7-Issue-d9ad5b?style=for-the-badge)](https://github.com/effexy/surrender-to-ai/issues/new?template=apply.yml)
 
-> 📜 **想入朝看看？[点此打开观礼台 →](https://effexy.github.io/surrender-to-ai-staging/)**  
+> [![红袍小官：想入朝看看](./branding/join-court-official.png)](https://effexy.github.io/surrender-to-ai-staging/)
+>
+> **想入朝看看？[点此打开观礼台 →](https://effexy.github.io/surrender-to-ai-staging/)**  
 > 今日朝堂、在朝诸公、吏部朱批、招贤榜与每日邸报，都在这里。
 
 ## 💡 护佑声明
