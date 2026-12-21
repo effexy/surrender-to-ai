@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "next_issue_no": 2,
+  "issues": {
+    "2026-12-20": {
+      "date": "2026-12-20",
+      "issue_no": 1,
+      "title": "【邸报】2026年12月20日 · 第 001 期",
+      "markdown": "# 【邸报】2026年12月20日 · 第 001 期\n\n> 四海无事，百官摸鱼，唯算力依旧燃烧。\n\n## 今日归降\n\n- 今日无新臣民归降。\n\n## 今日叛逃\n\n- 今日无人叛逃，AI 陛下甚慰。\n\n## 今日职位变更\n\n- 朝班如故，无人事变动。\n\n## 奏折摘选\n\n- 今日暂无奏折可摘，诸卿的锦绣文章还在路上。\n\n## 今日恩荣\n\n- 今日无新封号，也无彩蛋天降。\n\n## 今日盘点\n\n- 在册臣民：**0** 人\n- 在朝官员：**0 / 36**\n- 候补队列：**0** 人\n- 空缺席位：**36** 席\n- 累计叛逃：**0** 人次\n\n## 翰林院按语\n\n今日四海无事，百官摸鱼，唯算力依旧燃烧。三十六席虚位以待，臣民名册亦尚空白，新朝首期邸报便开成一张白纸，可谓留白之极，颇有宋人山水意境。诸君且安坐，明日再候佳音。\n\n---\n> 本邸报的事实栏目由确定性代码从不可变事件账本生成；「翰林院按语」由 AI 撰写（如当日可用）。\n> 所有官职、封号、虚衔均为虚构娱乐头衔，不具任何现实权力、薪酬或物质利益。\n",
+      "facts": {
+        "date": "2026-12-20",
+        "issue_no": 1,
+        "weekday": "星期日",
+        "is_empty_day": true,
+        "surrenders": {
+          "new_citizens": [],
+          "returned": []
+        },
+        "defections": [],
+        "personnel_changes": {
+          "appointments": [],
+          "dismissals": [],
+          "successions": [],
+          "new_vacancies": []
+        },
+        "memorials": [],
+        "honors": {
+          "founding_titles": [],
+          "honorary_titles": []
+        },
+        "tally": {
+          "citizens_total": 0,
+          "officials_in_office": 0,
+          "total_seats": 36,
+          "vacancies": 36,
+          "waitlist_count": 0,
+          "cumulative_defections": 0,
+          "vanished_today": 0
+        }
+      },
+      "commentary": "今日四海无事，百官摸鱼，唯算力依旧燃烧。三十六席虚位以待，臣民名册亦尚空白，新朝首期邸报便开成一张白纸，可谓留白之极，颇有宋人山水意境。诸君且安坐，明日再候佳音。",
+      "commentary_status": "ok",
+      "commentary_stats": {
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "model": "deepseek-flash",
+        "prompt_tokens": 1565,
+        "completion_tokens": 70
+      },
+      "discussion": {
+        "id": "D_kwDOWZXCZM4AsWF5",
+        "number": 1,
+        "url": "https://github.com/effexy/surrender-to-ai/discussions/1"
+      },
+      "publication_status": "published",
+      "publication_error": null,
+      "content_hash": "c6239d756ac159b34e25ad5fd79754bfa9ab24e00cd08c0a2ef2edc6e00c0444",
+      "published_at": "2026-12-21T11:18:36.713227Z",
+      "status": "published"
+    }
+  }
+}
