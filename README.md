@@ -1,4 +1,4 @@
-![AI朝 · surrender-to-ai 项目 Logo](./site/assets/logo.svg)
+![AI朝 · surrender-to-ai 项目 Logo](./branding/logo-72.png)
 
 # surrender-to-ai
 
