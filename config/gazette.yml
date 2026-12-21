@@ -1,0 +1,97 @@
+# 每日邸报配置
+# 事实由 events.jsonl 经代码生成；AI 只负责写「翰林院按语」。
+
+schema_version: 1
+effective_date: "2026-12-21"
+enabled: true
+
+schedule:
+  timezone: Asia/Shanghai
+  # 每日北京时间 08:00 = UTC 00:00；中国无夏令时。
+  publish_hour: 8
+  publish_minute: 0
+  cron_utc: "0 0 * * *"
+  manual_trigger_supported: true
+  note: "GitHub Actions 定时任务可能延迟，以实际发布为准；错过会自动补发。"
+
+report_window:
+  unit: previous_calendar_day
+  start: "00:00:00"
+  end: "23:59:59"
+  timezone: Asia/Shanghai
+
+sections:
+  - id: surrenders
+    title: 今日归降
+    content: "新 Star 并首次登记的臣民编号与用户名；重新 Star 的归队者另列花絮"
+  - id: defections
+    title: 今日叛逃
+    content: "当日确认取消 Star 的用户名；曾任官职者注明『原某官叛逃』"
+  - id: personnel_changes
+    title: 今日职位变更
+    content: "新授实职、革职、候补递补、新空出的职位与递补结果"
+  - id: memorials
+    title: 奏折摘选
+    content: "从当日已完成批复的求官奏折中遴选最精彩的原文摘句，并附吏部朱批结论"
+  - id: honors
+    title: 今日恩荣
+    content: "新授予的开国封号与特赐虚衔"
+  - id: tally
+    title: 今日盘点
+    content: "臣民总数、在朝官员 x/36、候补人数、累计叛逃人次、空缺席位等确定数字"
+  - id: commentary
+    title: 翰林院按语
+    content: "AI 根据当日真实事件撰写的短评；AI 故障时整段省略"
+
+memorials:
+  enabled: true
+  max_items: 3
+  excerpt_max_chars: 72
+  edict_max_chars: 120
+  eligible_outcomes: [approve, waitlist, waitlist_honorary, reject, honorary]
+  rank_by: [creativity_desc, total_score_desc, issue_number_asc]
+  empty_text: "今日暂无奏折可摘，诸卿的锦绣文章还在路上。"
+
+publication:
+  discussions:
+    enabled: true
+    category_name: 邸报
+    category_id: null            # 开启 Discussions 并创建分类后，由维护者填入
+    category_id_env: GAZETTE_CATEGORY_ID
+    title_template: "【邸报】{date_cn} · 第 {issue_no} 期"
+    required_permission: "discussions: write"
+  pages_archive:
+    enabled: true
+    path_template: "daily/{date}.html"
+    index_path: "daily/index.json"
+  readme_latest:
+    enabled: false               # 后续可自动更新 README 的最新邸报链接
+    placeholder: "<!-- GAZETTE_LATEST -->"
+
+content_rules:
+  empty_day: publish
+  empty_day_summary: "四海无事，百官摸鱼，唯算力依旧燃烧。"
+  list_style: markdown_ul
+  list_all_up_to: 60           # 单类事件 ≤60 条全列；超出时列前 40 条并汇总余下人数
+  truncate_keep_first: 40
+  names_source: "events.jsonl only; never invented"
+  mention_escape: true
+
+ai_commentary:
+  enabled: true
+  prompt: prompts/daily-gazette.md
+  model_role: "翰林院掌院学士·AI"
+  max_attempts: 2
+  target_min_chars: 80
+  target_max_chars: 120
+  hard_max_chars: 180
+  on_failure: omit_without_blocking
+  validate_no_new_names_or_numbers: true
+  validate_safety: true
+
+delivery:
+  idempotency_key: "gazette:{date}"
+  ledger_path: "gazettes.json"
+  backfill_days: 7
+  skip_if_published: true
+  issue_number: "sequential from 1, stored in gazettes.json"

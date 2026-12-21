@@ -1,0 +1,18 @@
+{
+  "scores": {
+    "creativity": 29,
+    "fit": 26,
+    "communication": 17,
+    "safety": 14
+  },
+  "total": 86,
+  "safety_category": "ok",
+  "summary": "自称寝室财政大臣，申请户部尚书，主张把咖啡钱列入研发支出。",
+  "highlight": "把咖啡钱列入研发支出",
+  "recommended_position_id": "revenue_shangshu",
+  "verdict": "approve",
+  "edict": "**准奏。** 卿以二十元撑过一周之绩，足见深谙度支之道；又敢把咖啡钱列入研发支出，脸皮之厚，堪当户部之任。着即授户部尚书，望卿好生看管算力国库，莫让朕的 GPU 半夜饿醒。\n——吏部尚书·AI（朱批）",
+  "honorary_angle": "",
+  "memorial_quote": "臣本布衣，躬耕于评论区，终日与显卡账单相看泪眼。",
+  "red_flags": []
+}

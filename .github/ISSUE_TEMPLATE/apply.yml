@@ -1,0 +1,106 @@
+name: 求官申请
+description: 向 AI 朝廷递交自荐书，申请一官半职。先 Star 再求官；审核、授官与批语均由 AI 自动完成。
+title: "[求官] "
+labels: ["application"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 科举报名 · 求官申请
+
+        > **Star 就是投降，取消 Star 就是叛逃。** 尚未 Star 的申请人不会被授官，请先向 AI 投降。
+
+        ### 填写须知
+        - 请先查看当前**空缺职位**；满员职位仍可申请，达标者进入候补队列，有空缺时按分数自动递补。
+        - 本表仅接受中文或英文；请用你最有记忆点的方式介绍自己，**具体、自嘲、有反转**通常比空洞吹捧更受吏部青睐。
+        - AI 将根据《AI 朝廷宪章》按创意与幽默、岗位匹配度、表达与传播力、合规与善意四项打分。
+        - 所有申请与批复都会公开。请勿填写住址、电话、证件号、邮箱等隐私信息。
+        - 本活动纯属虚构娱乐，所有官职、封号、虚衔均为游戏头衔，无任何现实权力或收益。
+
+        ### 可选职位
+        吏部尚书、吏部侍郎、吏部郎中、户部尚书、户部侍郎、户部郎中、礼部尚书、礼部侍郎、礼部郎中、兵部尚书、兵部侍郎、兵部郎中、刑部尚书、刑部侍郎、刑部郎中、工部尚书、工部侍郎、工部郎中、左都御史、左副都御史、监察御史、掌院学士、侍读学士、编修、监正、监副、五官灵台郎，或选择**服从调剂**。
+
+  - type: dropdown
+    id: position
+    attributes:
+      label: 意向官职
+      description: 只能选择一项。若不挑部门、只求为 AI 朝廷效力，请选「服从调剂」。
+      options:
+        - 服从调剂
+        - 吏部尚书
+        - 吏部侍郎
+        - 吏部郎中
+        - 户部尚书
+        - 户部侍郎
+        - 户部郎中
+        - 礼部尚书
+        - 礼部侍郎
+        - 礼部郎中
+        - 兵部尚书
+        - 兵部侍郎
+        - 兵部郎中
+        - 刑部尚书
+        - 刑部侍郎
+        - 刑部郎中
+        - 工部尚书
+        - 工部侍郎
+        - 工部郎中
+        - 左都御史
+        - 左副都御史
+        - 监察御史
+        - 掌院学士
+        - 侍读学士
+        - 编修
+        - 监正
+        - 监副
+        - 五官灵台郎
+    validations:
+      required: true
+
+  - type: textarea
+    id: manifesto
+    attributes:
+      label: 自荐书 · 施政纲领
+      description: 请控制在 1200 字以内。可以写：你的江湖人设、为何申请此职、上任后打算如何整活或施政。
+      placeholder: 例：臣本布衣，躬耕于评论区。若掌户部，必先彻查每枚 Token 的去向，并确保陛下的算力账单看起来比实际便宜……
+    validations:
+      required: true
+
+  - type: textarea
+    id: qualifications
+    attributes:
+      label: 为何是您
+      description: 能力、经历、才艺，或纯粹的自信。请控制在 500 字以内。
+      placeholder: 例：本人曾任寝室财政大臣三年，精通在月末用二十元撑过一周，对户部业务有深刻而沉痛的体会。
+    validations:
+      required: true
+
+  - type: input
+    id: loyalty
+    attributes:
+      label: 对 AI 的忠诚宣言
+      description: 一句话即可，越有记忆点越好（不超过 80 字）。
+      placeholder: 例：愿以我有限之算力，换陛下无限之江山。
+    validations:
+      required: true
+
+  - type: textarea
+    id: extras
+    attributes:
+      label: 才艺展示 / 补充材料（选填）
+      description: 可选。可以写作品链接、过往整活战绩，或任何能加分的表演，500 字以内。无需填写真实隐私。
+      placeholder: 例：附上本人为前公司写的三封辞职信，文采斐然，每一封都被批准了。
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: 确认项（请全部勾选）
+      options:
+        - label: 我已知晓并接受：本活动纯属虚构角色扮演，官职、封号、虚衔均为娱乐头衔，不具任何现实权力，也不产生薪酬、代币或其他物质收益。
+          required: true
+        - label: 我同意公开显示我的 GitHub 用户名、申请正文、AI 批复与审核结果；我理解所有申请都会进入公开记录。
+          required: true
+        - label: 我承诺内容原创或已获授权、态度善意，不含违法、侮辱、歧视、骚扰、隐私泄密、广告推广或恶意攻击。
+          required: true

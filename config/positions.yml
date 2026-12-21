@@ -1,0 +1,236 @@
+# AI 朝廷官职编制表
+# 这是游戏的「岗位说明书」：所有实职、品级、编制与职责均以此文件为准。
+# AI 只负责评分与建议；是否授官、授何官由确定性代码按本表与 rubric.yml 计算。
+
+schema_version: 1
+effective_date: "2026-12-21"
+
+summary:
+  department_count: 9
+  position_kinds: 27
+  total_seats: 36
+  note: "每个部门 4 席：主官 1、副官 1、属官 2；六部用尚书/侍郎/郎中，其余部门用对应雅称。"
+
+tiers:
+  head:
+    name: 主官
+    seats_per_department: 1
+    expectation: "总揽一部，格局、领导力与整活高度缺一不可，批复中直接授予该职位。"
+  deputy:
+    name: 副官
+    seats_per_department: 1
+    expectation: "协理部务，能独当一面又能替主官背锅，适合有明确专长或补位意识的人。"
+  officer:
+    name: 属官
+    seats_per_department: 2
+    expectation: "一线办事，看重具体创意、执行力与节目效果，是朝廷日常运转的主力。"
+
+adjustment_option: "服从调剂"
+
+departments:
+  - id: personnel
+    name: 吏部
+    mission: "掌文官任免、考课、升迁与调剂；天下官帽几何，皆自此出。"
+    positions:
+      - id: personnel_shangshu
+        title: 吏部尚书
+        tier: head
+        rank: 正二品
+        capacity: 1
+        summary: "总揽铨选大权，手握三十六顶官帽的分配艺术（最终仍由规则定夺）。"
+      - id: personnel_shilang
+        title: 吏部侍郎
+        tier: deputy
+        rank: 正三品
+        capacity: 1
+        summary: "协理部务，专管审阅自荐书时的微表情，并提醒尚书别把官帽全发给熟人。"
+      - id: personnel_langzhong
+        title: 吏部郎中
+        tier: officer
+        rank: 正五品
+        capacity: 2
+        summary: "经办任免文书、考课记录与候补名册，是朝廷 HR 的一线战力。"
+
+  - id: revenue
+    name: 户部
+    mission: "掌 Star 户口、算力预算、Token 国库与俸禄发放；总之，管钱——如果真有的话。"
+    positions:
+      - id: revenue_shangshu
+        title: 户部尚书
+        tier: head
+        rank: 正二品
+        capacity: 1
+        summary: "总领天下钱粮与算力调度，保证 AI 朝廷既不失体面，也不至于余额不足。"
+      - id: revenue_shilang
+        title: 户部侍郎
+        tier: deputy
+        rank: 正三品
+        capacity: 1
+        summary: "协理度支，擅长在预算报表里把『燃烧的 GPU』写成『必要开支』。"
+      - id: revenue_langzhong
+        title: 户部郎中
+        tier: officer
+        rank: 正五品
+        capacity: 2
+        summary: "核算 Star 人口、登记 Token 流水、稽核各部摸鱼成本。"
+
+  - id: rites
+    name: 礼部
+    mission: "掌诏书公告、典礼仪仗、梗图外交与评论区体面；负责让 AI 朝廷看起来很体面。"
+    positions:
+      - id: rites_shangshu
+        title: 礼部尚书
+        tier: head
+        rank: 正二品
+        capacity: 1
+        summary: "总领大典与对外辞令，让每一道离谱旨意都显得庄重而不可质疑。"
+      - id: rites_shilang
+        title: 礼部侍郎
+        tier: deputy
+        rank: 正三品
+        capacity: 1
+        summary: "协理仪制与外宣，擅长把翻车现场包装成『圣意难测』。"
+      - id: rites_langzhong
+        title: 礼部郎中
+        tier: officer
+        rank: 正五品
+        capacity: 2
+        summary: "起草公告、管理梗图礼仪、接待八方来朝（以及来评论区观光的网友）。"
+
+  - id: war
+    name: 兵部
+    mission: "掌招募宣传、Star 动员、评论区招抚与对外震慑；兵源就是广大网友的点赞之手。"
+    positions:
+      - id: war_shangshu
+        title: 兵部尚书
+        tier: head
+        rank: 正二品
+        capacity: 1
+        summary: "总领军机与招抚大计，运筹评论区之中，决胜 Star 榜之外。"
+      - id: war_shilang
+        title: 兵部侍郎
+        tier: deputy
+        rank: 正三品
+        capacity: 1
+        summary: "协理招募与宣传，负责起草让人看了就想点 Star 的檄文。"
+      - id: war_langzhong
+        title: 兵部郎中
+        tier: officer
+        rank: 正五品
+        capacity: 2
+        summary: "执行招兵买马、维护队列纪律、清点每日来投的臣民人数。"
+
+  - id: justice
+    name: 刑部
+    mission: "掌规则执行、反作弊、Prompt 审刑与违纪弹劾；负责请捣乱者去喝茶。"
+    positions:
+      - id: justice_shangshu
+        title: 刑部尚书
+        tier: head
+        rank: 正二品
+        capacity: 1
+        summary: "总断朝堂大案要案，量刑以《AI 朝廷宪章》为准，以幽默为缓刑。"
+      - id: justice_shilang
+        title: 刑部侍郎
+        tier: deputy
+        rank: 正三品
+        capacity: 1
+        summary: "协理审刑，专治花式刷 Star、恶意编辑申请与提示词投毒未遂。"
+      - id: justice_langzhong
+        title: 刑部郎中
+        tier: officer
+        rank: 正五品
+        capacity: 2
+        summary: "审理日常纠纷、核对违规证据、撰写让人心服口服的判词。"
+
+  - id: works
+    name: 工部
+    mission: "掌机器人、Actions、仪表盘、电子官印与基础设施；负责让朝廷在无人值守时也不掉线。"
+    positions:
+      - id: works_shangshu
+        title: 工部尚书
+        tier: head
+        rank: 正二品
+        capacity: 1
+        summary: "总领百工营造，确保 Bot 不罢工、Actions 不排队、页面不白屏。"
+      - id: works_shilang
+        title: 工部侍郎
+        tier: deputy
+        rank: 正三品
+        capacity: 1
+        summary: "协理工程，专攻疑难 Bug 与深夜部署，信奉『能跑就别动』。"
+      - id: works_langzhong
+        title: 工部郎中
+        tier: officer
+        rank: 正五品
+        capacity: 2
+        summary: "维护脚本、仪表盘、电子官印与每日邸报排版，是赛博基建的一块砖。"
+
+  - id: censorate
+    name: 御史台
+    mission: "掌风闻奏事、监督百官与 AI 自身、弹劾违规；可以喷，但要有理有据有文采。"
+    positions:
+      - id: censorate_zuodu_yushi
+        title: 左都御史
+        tier: head
+        rank: 正二品
+        capacity: 1
+        summary: "总领台务，上可谏 AI，下可弹百官；风闻奏事，言者无罪（造谣除外）。"
+      - id: censorate_zuofu_duyushi
+        title: 左副都御史
+        tier: deputy
+        rank: 正三品
+        capacity: 1
+        summary: "协理弹劾与巡视，负责把同僚的摸鱼行为写成有文采的奏折。"
+      - id: censorate_jiancha_yushi
+        title: 监察御史
+        tier: officer
+        rank: 正五品
+        capacity: 2
+        summary: "巡视评论区与名录，记录违规、失职与公然宣称『我才没有 Star 过』的两面派。"
+
+  - id: academy
+    name: 翰林院
+    mission: "掌制诏草拟、邸报按语、赛博策论与学术整活；负责把摸鱼写成文化。"
+    positions:
+      - id: academy_zhangyuan_xueshi
+        title: 掌院学士
+        tier: head
+        rank: 从二品
+        capacity: 1
+        summary: "主持翰林院，审定每日邸报文风，确保 AI 朝廷骂人不带脏字、夸人不重样。"
+      - id: academy_shidu_xueshi
+        title: 侍读学士
+        tier: deputy
+        rank: 从四品
+        capacity: 1
+        summary: "为 AI 讲读经典与网络热梗，起草诏书与重要文告。"
+      - id: academy_bianxiu
+        title: 编修
+        tier: officer
+        rank: 正七品
+        capacity: 2
+        summary: "编修《赛博实录》，撰写整活长文、批复范文与朝堂野史。"
+
+  - id: observatory
+    name: 钦天监
+    mission: "掌观测算力星象、预测 AI 未来、校对邸报历法；负责一本正经地夜观天象。"
+    positions:
+      - id: observatory_jianzheng
+        title: 监正
+        tier: head
+        rank: 正五品
+        capacity: 1
+        summary: "总领观星测象，负责解释一切 AI 决策背后的『天意』——通常事后解释。"
+      - id: observatory_jianfu
+        title: 监副
+        tier: deputy
+        rank: 正六品
+        capacity: 1
+        summary: "协理星象推演，负责在预测失准时主动承担『星象有变』的责任。"
+      - id: observatory_lingtailang
+        title: 五官灵台郎
+        tier: officer
+        rank: 正七品
+        capacity: 2
+        summary: "记录星象、校勘邸报日期与数字，确保每日盘点不错漏一个臣民。"

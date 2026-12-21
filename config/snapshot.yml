@@ -1,0 +1,46 @@
+# Star 快照与臣民状态机配置
+schema_version: 1
+effective_date: "2026-12-21"
+
+schedule:
+  # 每 10 分钟一次；GitHub Actions 定时任务可能延迟，以实际运行时间为准。
+  cron_utc: "*/10 * * * *"
+  manual_trigger_supported: true
+  note: "GitHub 取消 Star 无可靠实时事件，只能通过完整快照 diff 识别；页面需注明存在延迟。"
+
+defection:
+  # 连续多少个完整快照都缺失才判定叛逃/销号（防止分页抖动造成误判）。
+  confirmation_snapshots: 2
+  # 判定账号注销时 GitHub /users/{login} 返回 404 才记为“销号失踪”，不记叛逃次数。
+  deleted_account_status: vanished
+  on_defection:
+    record_in_defector_list: true
+    increment_defection_count: true
+    dismiss_from_office: true
+    remove_from_waitlist: true
+    keep_honors: true
+  on_return:
+    restore_status: active
+    restore_office: false
+    restore_waitlist: false
+    new_event_type: citizen_returned
+
+numbering:
+  start_at: 1
+  order_by: [starred_at_asc, user_id_asc]
+  permanent: true
+  renumber_on_return: false
+
+founder_titles:
+  trigger_max_ordinal: 100
+  reserve_before_generation: true
+  retry_pending_each_run: true
+  max_generation_attempts_per_run: 5
+  display_name_optional: true
+
+succession:
+  enabled: true
+  order_by: [total_score_desc, submitted_at_asc, issue_number_asc]
+  requires_active_star: true
+  notify_original_issue: true
+  close_original_issue: true

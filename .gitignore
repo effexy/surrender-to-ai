@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local secrets / inputs
+.env
+.env.*
+!.env.example
+
+# Local build / demo output
+build/
+dist/
+.demo/
+
+# OS
+.DS_Store

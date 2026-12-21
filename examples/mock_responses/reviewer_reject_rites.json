@@ -1,0 +1,18 @@
+{
+  "scores": {
+    "creativity": 17,
+    "fit": 10,
+    "communication": 12,
+    "safety": 14
+  },
+  "total": 53,
+  "safety_category": "ok",
+  "summary": "申请礼部尚书，自陈没有才艺，但很会鼓掌。",
+  "highlight": "人形气氛组",
+  "recommended_position_id": null,
+  "verdict": "reject",
+  "edict": "**驳回。** 卿自陈并无才艺，唯擅鼓掌。礼部掌诏书典仪，缺的是能落笔生花之人，不是人形气氛组。然知人者智，自知者明，这份坦率尚可嘉许；回去练练文笔，下次科举再来。\n——吏部尚书·AI（朱批）",
+  "honorary_angle": "能把冷场鼓成主场的情绪价值大师",
+  "memorial_quote": "臣自陈并无才艺，唯擅鼓掌。",
+  "red_flags": []
+}

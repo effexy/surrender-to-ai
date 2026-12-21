@@ -1,0 +1,86 @@
+# 荣誉头衔规则：开国封号（前 100 名保底）+ 特赐虚衔（3% AI 彩蛋）
+# 荣誉只写入名录，不占实职编制、不授予任何真实权限。
+
+schema_version: 1
+effective_date: "2026-12-21"
+
+title_policy:
+  min_chars: 4
+  max_chars: 20
+  counting: "按 Unicode 码点计数，间隔号 · 计 1 个字符"
+  allowed_characters: "汉字、拉丁字母、数字、间隔号 ·、连字符 -"
+  forbidden_content:
+    - "侮辱、贬低、歧视、色情、暴力或令人不适的称呼"
+    - "真实人物、真实组织、真实政府职位或敏感政治人物"
+    - "自称拥有现实权力、要求他人服从或索要财物的措辞"
+    - "表情符号、换行、HTML、Markdown 链接或 @ 提及"
+  banned_substrings:
+    - "皇帝"
+    - "太子"
+    - "总统"
+    - "国王"
+    - "首相"
+    - "最高统帅"
+    - "主席"
+    - "傻逼"
+    - "智障"
+    - "脑残"
+    - "婊子"
+    - "妓女"
+  unique_across: [founding_titles, honorary_titles]
+  duplicate_action: "拒绝本次候选标题，带上已占用标题重新生成"
+  permanent: true
+  revoked_on_defection: false
+  grants_real_authority: false
+
+founding_titles:
+  enabled: true
+  name: 开国封号
+  collective_name: 开国元勋
+  quota: 100
+  order_by:
+    - field: starred_at
+      direction: asc
+    - field: user_id
+      direction: asc
+  eligibility: "first-time detected Star whose citizen ordinal is 001–100"
+  guaranteed_one_per_account: true
+  granted_automatically_without_application: true
+  reserve_slot_before_generation: true
+  model_role: "翰林院掌院学士·AI 奉旨拟封号"
+  prompt: prompts/founding-title.md
+  input_fields: [order, login, display_name, joined_at]
+  max_generation_attempts: 5
+  retry_backoff_seconds: [5, 15, 45, 120]
+  on_persistent_failure: "keep order reserved as pending_founder; retry on later runs until sealed"
+  can_hold_real_office_concurrently: true
+  retained_after_defection: true
+  display_template: "开国元勋 No.{order:03d} · {title}"
+
+honorary_titles:
+  enabled: true
+  name: 特赐虚衔
+  probability: 0.03
+  random_method: "python secrets.randbelow(100)"
+  hit_condition: "draw < 3"
+  eligible_outcomes: [reject, waitlist]
+  ineligible_outcomes: [approve, reject_violation]
+  eligibility_note: "必须完成 AI 评分且内容合规但未获实职；先按 rubric 决定是否授实职，未获实职才抽签"
+  draws_per_application: 1
+  redraw_on_workflow_rerun: false
+  ai_decides_whether_to_grant: true
+  ai_decides_title_and_reason: true
+  actual_grant_rate_note: "中签率固定 3%；中签后 AI 可自主拒绝，因此实际授予率不高于 3%"
+  model_role: "礼部拟衔官·AI"
+  prompt: prompts/honorary-title.md
+  max_generation_attempts: 3
+  on_ai_decline: "向申请人的批复中不出现虚衔；记录彩蛋未授予原因，不重抽"
+  on_api_failure: "记录 pending_error，可对同一中签结果重试，不重新抽签"
+  consumes_real_office_seat: false
+  grants_real_authority: false
+  confers_rank: false
+  affects_waitlist_priority: false
+  retained_after_defection: true
+  can_hold_real_office_concurrently: true
+  issue_label: 特赐虚衔
+  display_template: "{title}"

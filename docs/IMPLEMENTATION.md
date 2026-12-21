@@ -1,0 +1,113 @@
+# Phase 1 实现进度与开发指南
+
+> 最后更新：2026-12-21 · 规则版本 v0.3 · 代码版本 0.1.0
+
+## 已完成
+
+- [x] 规则/配置：`constitution/CONSTITUTION.md`、`DECLARATION.md`、`config/*.yml`、Issue Form、四套提示词
+- [x] 审核核心 `surrender_bot/review.py`：预检、DeepSeek 评分与批语、严格 JSON 校验、确定性录用/候补/驳回/违规、3% 虚衔彩蛋、标题校验、评论渲染
+- [x] GitHub REST/Git Data 客户端 `surrender_bot/github_api.py`
+- [x] `state` 分支存储 `surrender_bot/state_store.py`（乐观并发重试）
+- [x] Issue 应用服务 `surrender_bot/application_service.py`：幂等评论标记、pending 暂存、落账、标签、关闭
+- [x] 入口 `.github/workflows/review-application.yml` + `scripts/run_review.py`
+- [x] Star 快照状态机 `surrender_bot/snapshot_service.py`：按 `starred_at` 编号、连续两次缺失才判叛逃、销号失踪区分、归队保留历史、官员自动革职、候补按分数/提交时间递补并通知原 Issue
+- [x] 开国封号生成 `surrender_bot/title_generator.py`：前 100 名保底封号、失败保留 pending 下次快照重试、永久封存、全局去重
+- [x] 入口 `.github/workflows/snapshot-stargazers.yml` + `scripts/run_snapshot.py`（每 10 分钟 + 手动触发）
+- [x] 每日邸报 `surrender_bot/gazette_service.py`：事件账本按北京时间自然日汇总、七栏目 Markdown（含「奏折摘选」：按创意分遴选当日奏折原句与朱批）、AI 按语数字防幻觉与降级省略、Discussions 发布/降级、`gazettes.json` 幂等账本、漏期自动补发
+- [x] 入口 `.github/workflows/daily-gazette.yml` + `scripts/run_gazette.py`（每日 UTC 00:00 = 北京时间 08:00 + 手动指定日期补发）
+- [x] 仪表盘 `surrender_bot/site_builder.py` + `site/` + `scripts/publish_site.py`：读取 state 生成 `dist/index.html`、`data.js`、静态资源与 `daily/YYYY-MM-DD.html` 存档
+- [x] GitHub Pages 部署 `.github/workflows/pages.yml`（push main / 上游工作流完成后自动重建 / 手动触发）
+- [x] 剧场化 `README.md`
+- [x] CI `.github/workflows/ci.yml`
+- [x] Mock 演示 `scripts/demo_review.py`、`examples/`
+
+## 开发与测试（本地）
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python scripts/validate_config.py
+.venv/bin/python -m pytest
+.venv/bin/python scripts/demo_review.py
+```
+
+测试完全离线：`MockLLM` 按脚本返回预设 JSON，`tests/test_github_state.py` 的 `FakeGitHub` 模拟 GitHub API，不消耗 DeepSeek 额度、不访问真实仓库。
+
+## 审核工作流（`review-application.yml`）
+
+触发：`issues: [opened, edited]`，且 Issue 带有 `application` 标签并处于 open 状态。每个 Issue 独立并发组。
+
+流程：
+
+1. 读取 live 事件 → 表单解析与格式预检（失败则评论退件、打 `表单有误`、关闭）；
+2. 拉取用户公开信息、检查是否 Star、结合 `state` 中历史记录检查注册天数/待审/限额/冷却/在朝（失败 → `未受理`）；
+3. 向 `state` 写入 `pending` 记录；
+4. 从 `state` 计算实时空缺、已占用封号/虚衔 → 调用 `ReviewEngine`；
+5. 落账：`officials.json` / `waitlist.json` / `honorary_titles.json` / `applications.json` / `events.jsonl` / `reviews.jsonl`；
+6. 评论批复（隐藏标记 `<!-- surrender-bot:review issue=… body=… -->` 防重复）→ 加结论标签 → 移除 `待审` → 按结论关闭（准奏 completed；驳回/虚衔/违规 not_planned；候补保持 open）。
+
+AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部暂缓开堂”，`state` 保留 `pending`，重跑同一事件可恢复并完成批复。
+
+### 运行所需 GitHub 设置
+
+1. **Settings → Actions → General → Workflow permissions**：允许 read and write（工作流声明 `contents: write`、`issues: write`）；
+2. **Secrets**：`DEEPSEEK_API_KEY`；可选 **Variables**：`DEEPSEEK_MODEL`（默认 `deepseek-chat`）、`DEEPSEEK_BASE_URL`（默认 `https://api.deepseek.com`）；
+3. 标签由工作流首次运行时通过 API 自动创建；`application` 需存在以便 Issue Form 自动打标（也可先手动创建）；
+4. 仓库需为公开后才会免费使用标准 runner（私有仓库会消耗 Actions 分钟数），未公开前请只用手动触发/Mock 演练，避免定时任务空耗。
+
+## `state` 分支数据
+
+| 文件 | 内容 |
+| --- | --- |
+| `citizens.json` | 臣民编号、Star 状态、叛逃次数、缺失嫌疑计数、归队/销号记录 |
+| `officials.json` | `seats[position_id]` 在任名单；`history` 任命/革职记录 |
+| `waitlist.json` | 候补队列（分数、提交时间、意向、是否服从调剂、来源 Issue） |
+| `applications.json` | 按 Issue 编号的申请记录：pending/最终结论、评分、批次模型用量、edict |
+| `founders.json` | 前 100 开国封号：pending 预约名额 / sealed 永久封存 |
+| `honorary_titles.json` | 已授予的 3% 虚衔 |
+| `gazettes.json` | 邸报账本：`next_issue_no`、各日期已发布记录的正文/事实/按语/Discussions 链接/内容哈希 |
+| `events.jsonl` | 不可变事件账本（appointment / waitlist_joined / honorary_title_granted…），邸报与仪表盘的事实源 |
+| `reviews.jsonl` | 审核审计日志（模型、分数、token、抽签 roll/hit、结果；无任何密钥） |
+
+## 快照工作流（`snapshot-stargazers.yml`）
+
+触发：`schedule` 每 10 分钟 + `workflow_dispatch`。权限 `contents: write`、`issues: write`。
+
+每次运行：拉取完整 Stargazers → 按 `starred_at`（同刻按 user id）登记新臣民 → 前 100 名预约并调用 DeepSeek 拟封号（缺 Key/失败则 pending，下次重试）→ 在册却缺席者第一次仅记嫌疑，连续第二次且 GitHub 账号仍存在才确认叛逃（账号 404 记销号失踪）→ 叛逃/失踪官员自动革职 → 仅对**本次实际空出的编制**按候补总分降序、提交时间升序递补 → 在原候补 Issue 评论递补批复、加 `准奏`、去 `候补`、关闭 completed。
+
+## 邸报工作流（`daily-gazette.yml`）
+
+触发：每日 UTC 00:00（北京时间 08:00）+ `workflow_dispatch`（可选输入 `date` 补发）。权限 `contents: write`、`discussions: write`。
+
+流程：读取 `events.jsonl` → 按 Asia/Shanghai 前一日 00:00–23:59 分桶生成事实 JSON（名单、数字、职位变动全部来自账本；`memorial_reviewed` 事件按创意分降序取前三则「奏折摘选」，过长截断、清除 Markdown/@ 提醒）→ 渲染七栏目 Markdown → 可选调用 DeepSeek 写 80–120 字翰林院按语（校验 JSON、长度、HTML/链接/@/表情、禁止事实中不存在的新阿拉伯数字；失败重试一次后整段省略）→ 通过 GraphQL 发到 Discussions「邸报」分类（未开启/无分类时自动降级为只写入账本存档）→ 写 `gazettes.json`。
+
+幂等与补发：以自然日为键，已发布直接跳过；首次运行只发昨日；已有历史后若漏发，下一次自动按日期顺序补齐最近 7 天内缺失期数，期号连续递增。
+
+## 仪表盘与 Pages（`pages.yml`）
+
+`site/` 为静态前端源码（无框架、无外部 CDN）：`index.html`、`assets/style.css`、`assets/app.js`。`scripts/publish_site.py` 使用 `GITHUB_TOKEN` 读取 `state` 分支，生成：
+
+- `dist/index.html`：8 模块单页壳；
+- `dist/data.js`：`window.__SURRENDER_DATA__` 公开快照（总览、招贤榜、官员、荣誉、最新批复、叛逃榜、动态、邸报索引）；
+- `dist/daily/YYYY-MM-DD.html`：每期邸报存档页，Markdown 经先转义后渲染的有限语法转换；
+- `dist/assets/*`：样式与渲染脚本（所有动态文本经 HTML 转义）。
+
+部署：仓库 **Settings → Pages → Build and deployment → Source 选择 GitHub Actions**，之后 `Deploy dashboard` 会在 push main 或 Review/Snapshot/Gazette 工作流成功后自动构建部署。默认地址 `https://effexy.github.io/surrender-to-ai/`。
+
+## 待实现
+
+- [ ] 测试仓库彩排（真实 DeepSeek 批复质量/通过率校准）
+- [ ] 将全部本地文件提交并推送到 GitHub，配置 Secrets 后启用三条自动化工作流
+- [ ] 后续功能：每日朝会（AI 开 Issue 主持科技/体育/游戏等安全话题讨论，评论巡查、当日纪要与邸报联动；详见 `docs/PROJECT_PLAN.md` 2.10，尚未实现）
+
+## 上线安全开关（默认关闭）
+
+代码推送到仓库后不会立即消耗额度或误发内容。以下 **Settings → Secrets and variables → Actions → Variables** 就绪后逐个开启：
+
+| Repository Variable | 设为 `true` 后才启用 | 未开启时 |
+| --- | --- | --- |
+| `SURRENDER_SNAPSHOT_ENABLED` | 每 10 分钟 Star 快照、臣民登记、封号与递补 | 定时任务空跑跳过；仍可手动 `workflow_dispatch` 测试 |
+| `SURRENDER_GAZETTE_ENABLED` | 每日 UTC 00:00 定时邸报 | 定时任务空跑跳过；仍可手动指定日期补发测试 |
+| `SURRENDER_PAGES_ENABLED` | push main / 上游工作流完成后构建部署 Pages 仪表盘 | 部署跳过 |
+
+`CI` 与 `Review application` 不需要开关：CI 在 push/PR 时跑测试；审核仅在带 `application` 标签的 open Issue 出现时触发，正式开朝前不会产生 Issue。彩排阶段可在测试仓库用 `workflow_dispatch` 手动运行，正式开朝时再在正式仓库打开变量。
