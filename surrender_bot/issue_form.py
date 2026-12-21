@@ -15,9 +15,10 @@ _CHECKBOX_RE = re.compile(r"^\s*[-*]\s*\[([ xX])\]\s+(.*\S)\s*$")
 _NO_RESPONSE = "_No response_"
 
 TEXT_FIELD_LIMITS = {
-    "pitch": "max_pitch_chars",
+    "life_story": "max_life_story_chars",
+    "sincere_request": "max_sincere_request_chars",
 }
-FORM_SECTIONS = ("position", "pitch", "acknowledgements")
+FORM_SECTIONS = ("life_story", "sincere_request", "acknowledgements")
 
 
 @dataclass
@@ -29,7 +30,8 @@ class Acknowledgement:
 @dataclass
 class ParsedApplication:
     position_raw: str = ""
-    pitch: str = ""
+    life_story: str = ""
+    sincere_request: str = ""
     acknowledgements: list[Acknowledgement] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -39,8 +41,12 @@ class ParsedApplication:
         return not self.errors
 
     def as_application_json(self) -> dict[str, str]:
-        """只包含意向与一段求官宣言，不包含任何内部信息。"""
-        return {"position_raw": self.position_raw, "pitch": self.pitch}
+        """只包含意向与两段申请正文，不包含任何内部信息。"""
+        return {
+            "position_raw": self.position_raw,
+            "life_story": self.life_story,
+            "sincere_request": self.sincere_request,
+        }
 
     def all_acknowledged(self) -> bool:
         return bool(self.acknowledgements) and all(a.checked for a in self.acknowledgements)
@@ -65,8 +71,16 @@ def _parse_checkboxes(text: str) -> list[Acknowledgement]:
     return items
 
 
-def parse_issue_form(body: str, config: BotConfig) -> ParsedApplication:
-    """按 Issue Form 定义顺序切分 `### 字段标题` 段落，并验证必填、选项、长度、勾选。"""
+def position_from_title(title: str, config: BotConfig) -> str | None:
+    """从可自由编辑的 Issue 标题中识别唯一意向官职（含「服从调剂」）。"""
+    text = _ZERO_WIDTH_RE.sub("", str(title or ""))
+    candidates = [config.adjustment_option] + [p.title for p in config.all_positions]
+    hits = [candidate for candidate in candidates if candidate in text]
+    return hits[0] if len(hits) == 1 else None
+
+
+def parse_issue_form(body: str, config: BotConfig, title: str = "") -> ParsedApplication:
+    """按 Issue Form 切分两段正文，并从 Issue 标题识别意向官职，再做格式预检。"""
     app = ParsedApplication()
     if not isinstance(body, str) or not body.strip():
         app.errors.append("申请正文为空或格式无法识别。")
@@ -113,27 +127,28 @@ def parse_issue_form(body: str, config: BotConfig) -> ParsedApplication:
         return app
 
     raw_values: dict[str, str] = {}
-    for field_id in ("position", "pitch"):
+    for field_id in ("life_story", "sincere_request"):
         cleaned = sanitize_untrusted_text("\n".join(sections[field_id]))
         raw_values[field_id] = "" if cleaned == _NO_RESPONSE else cleaned
 
-    app.position_raw = raw_values["position"]
-    app.pitch = raw_values["pitch"]
+    app.position_raw = position_from_title(title, config) or ""
+    app.life_story = raw_values["life_story"]
+    app.sincere_request = raw_values["sincere_request"]
     app.acknowledgements = _parse_checkboxes("\n".join(sections["acknowledgements"]))
 
     # ---- 必填与格式 ----
-    for field_id in ("position", "pitch"):
+    for field_id in ("life_story", "sincere_request"):
         field_def = fields[field_id]
         required = bool(field_def.get("validations", {}).get("required", False))
         value = raw_values[field_id]
         if required and not value:
             app.errors.append(f"必填字段为空：{field_def['attributes']['label']}")
 
-    allowed_positions = [config.adjustment_option] + [p.title for p in config.all_positions]
-    if app.position_raw and app.position_raw not in allowed_positions:
-        app.errors.append("意向官职不在可选列表中，请重新选择。")
-    if app.position_raw and config.resolve_target(app.position_raw) is None:
-        app.errors.append("意向官职与朝廷编制表不一致，请稍后重试。")
+    if not app.position_raw:
+        app.errors.append(
+            "无法从标题识别意向官职：请把标题写成「[求官] 臣自荐为户部尚书」这样的格式，"
+            "或写「服从调剂」。"
+        )
 
     limits = config.rubric["limits"]
     for field_id, limit_key in TEXT_FIELD_LIMITS.items():
@@ -142,7 +157,7 @@ def parse_issue_form(body: str, config: BotConfig) -> ParsedApplication:
         if len(value) > limit:
             app.errors.append(f"{fields[field_id]['attributes']['label']}超过 {limit} 字上限（当前 {len(value)} 字）。")
 
-    text_total = len(app.pitch)
+    text_total = len(app.life_story) + len(app.sincere_request)
     max_total = int(limits["max_application_total_chars"])
     if text_total > max_total:
         app.errors.append(f"申请正文总字数超过上限 {max_total}（当前 {text_total}）。")

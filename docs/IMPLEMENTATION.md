@@ -93,9 +93,11 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 - `dist/daily/YYYY-MM-DD.html`：每期邸报存档页，Markdown 经先转义后渲染的有限语法转换；
 - `dist/assets/*`：样式与渲染脚本（所有动态文本经 HTML 转义）。
 
-申请表刻意精简为三个区块：`position`（想当什么官）、`pitch`（求官宣言，最多 500 字）、`acknowledgements`（一个确认项）。不再要求自荐书、能力经历、忠诚宣言、才艺展示等多项材料，短小有梗比官样文章更受评分规则鼓励。
+申请表刻意精简为两段自由叙述：`life_story`（自述平生，≤300 字）、`sincere_request`（真诚申请，≤300 字，两段合计 ≤500 字），再加 `acknowledgements`（一个确认项）。不再要求自荐书、能力经历、忠诚宣言、才艺展示等多项材料，短小有梗比官样文章更受评分规则鼓励。
 
-招贤榜每个空缺职位的「申请此职」使用专属 `apply_url`，按 GitHub Issue Form 的字段 `id` 预填：`template=apply.yml`、`title`（`[求官] 臣自荐为某官`）、`position`（可被 URL 预填的 `input` 文本框，不再使用无法预填的 `dropdown`）、`pitch`（五行的三行填空投名状：你是谁、上任第一把火、陛下不准你咋办）。通用申请入口不传 URL 参数，由表单默认值填好 `position=服从调剂` 和通用投名状。审核前 `review.py` 的 `strip_scaffold_text` / `cleaned_application_fields` 会剔除 `【臣的投名状】` 标题、括号填写提示与没有填完的横线占位句，AI 不会把表格底纹当成申请内容，奏折摘录也不会摘到提示语。
+**意向职位由可自由编辑的 Issue 标题携带**，不是表单字段：GitHub 目前存在 Issue Form 自定义字段被 URL 预填后约 300ms 被还原、无法编辑的问题，`dropdown` 又不支持 URL 预填。因此招贤榜每个空缺职位的「申请此职」链接只带 `template=apply.yml` 与标准 `title`（`[求官] 臣自荐为某官`），`title` 可随意改；通用申请入口的 YAML 默认标题是 `[求官] 臣自荐为服从调剂`。`parse_issue_form(body, config, title)` 从标题中识别唯一意向官职，无法识别时按表单有误关闭；`scripts/run_review.py` 的事件处理会把 `issue.title` 传入解析。
+
+两段正文不做 URL 预填、不设默认模板；描述与 placeholder 只给灵感示例。`review.py` 的 `cleaned_application_fields` 会分别清洗两段，奏折摘录可来自任一段，复核 `memorial_quote` 时校验它确系两段原文的连续摘录。旧的 `strip_scaffold_text` 仅作历史缓存/旧格式的底纹容错保留。
 
 部署：仓库 **Settings → Pages → Build and deployment → Source 选择 GitHub Actions**，之后 `Deploy dashboard` 会在 push main 或 Review/Snapshot/Gazette 工作流成功后自动构建部署。默认地址 `https://effexy.github.io/surrender-to-ai/`。
 

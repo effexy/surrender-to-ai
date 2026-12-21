@@ -27,13 +27,15 @@ def event_for(
     state: str = "open",
     created_at: str = "2026-12-21T02:30:00Z",
     fields: dict[str, str] | None = None,
+    title: str | None = None,
 ) -> dict[str, Any]:
+    requested = (fields or {}).get("position", "户部尚书")
     return {
         "action": action,
         "issue": {
             "number": number,
             "state": state,
-            "title": "[求官] 申请",
+            "title": title if title is not None else f"[求官] 臣自荐为{requested}",
             "body": body if body is not None else render_issue_body(config, fields),
             "user": {"login": login, "id": 10001, "type": "User"},
             "labels": [{"name": x} for x in (labels if labels is not None else ["application"])],
@@ -156,13 +158,13 @@ def test_invalid_form_is_closed_with_helpful_comment_and_no_llm_call() -> None:
     prepare_issue(fake, 7)
     llm = MockLLM([])
     service, store = make_service(config, fake, llm)
-    bad_body = render_issue_body(config, {"pitch": ""})
+    bad_body = render_issue_body(config, {"sincere_request": ""})
     event = event_for(config, body=bad_body)
     first = service.handle_issue_event(event)
     assert first.status == "form_invalid"
     assert llm.call_count == 0
     assert len(fake.comments[7]) == 1
-    assert "表单有误" in fake.comments[7][0]["body"] and "求官宣言" in fake.comments[7][0]["body"]
+    assert "表单有误" in fake.comments[7][0]["body"] and "真诚申请" in fake.comments[7][0]["body"]
     assert fake.issue_active[7]["state"] == "closed"
     assert "表单有误" in fake.issue_active[7]["labels"]
     assert store.read().get_json("applications.json")["by_issue"] == {}

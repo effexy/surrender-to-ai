@@ -36,7 +36,7 @@ def main() -> int:
 
     config = BotConfig.load(ROOT)
     body = (ROOT / args.issue).read_text(encoding="utf-8")
-    application = parse_issue_form(body, config)
+    application = parse_issue_form(body, config, title="[求官] 臣自荐为户部尚书")
     if not application.ok:
         print("表单预检失败：", "；".join(application.errors), file=sys.stderr)
         return 2

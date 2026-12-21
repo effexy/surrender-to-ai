@@ -155,16 +155,15 @@ class BotConfig:
         # ---- issue form ----
         form_fields = [b for b in self.issue_form.get("body", []) if b.get("type") != "markdown"]
         ids = [b["id"] for b in form_fields if "id" in b]
-        if ids != ["position", "pitch", "acknowledgements"]:
-            raise ConfigError("Issue Form 只保留 position、pitch、acknowledgements 三个字段，保持极简")
+        if ids != ["life_story", "sincere_request", "acknowledgements"]:
+            raise ConfigError("Issue Form 只保留 life_story、sincere_request、acknowledgements 三个字段")
         if len(ids) != len(set(ids)):
             raise ConfigError("Issue Form 字段 id 重复")
-        position_field = form_fields[0]
-        # GitHub 的 dropdown 不走 URL 预填；用 input 才能让仪表盘「申请此职」自动带入官职名。
-        if position_field.get("type") != "input":
-            raise ConfigError("Issue Form 的 position 必须是可预填的 input 文本框")
-        if str(position_field.get("attributes", {}).get("value", "")).strip() != self.adjustment_option:
-            raise ConfigError("Issue Form 的职位文本框默认值必须为调剂选项")
+        if [f.get("type") for f in form_fields] != ["textarea", "textarea", "checkboxes"]:
+            raise ConfigError("Issue Form 必须是两段 textarea（自述平生、真诚申请）加一个确认项")
+        # GitHub 的 URL 预填 Issue Form 字段目前会被还原、无法编辑。意向官职改由可编辑的 Issue 标题携带。
+        if self.adjustment_option not in str(self.issue_form.get("title", "")):
+            raise ConfigError("Issue Form 默认标题必须包含调剂选项")
         self.form_fields = form_fields
 
         # ---- rubric ----
@@ -176,7 +175,8 @@ class BotConfig:
             raise ConfigError("rubric.yml 维度满分之和必须等于 dimensions_total")
         limits = self.rubric["limits"]
         for key in (
-            "max_pitch_chars",
+            "max_life_story_chars",
+            "max_sincere_request_chars",
             "max_application_total_chars",
         ):
             if not isinstance(limits.get(key), int) or limits[key] <= 0:

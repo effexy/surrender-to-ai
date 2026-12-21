@@ -95,39 +95,22 @@ def test_hallucinated_or_rewritten_memorial_quote_falls_back_to_original_text(co
     assert len(result.raw.memorial_quote) <= 72
 
 
-def test_scaffold_prefill_is_stripped_before_scoring_and_quote_check(config: BotConfig) -> None:
-    from surrender_bot.site_builder import build_position_prefill
-
-    prefill = build_position_prefill(config.position_by_title("户部尚书"))
-    pitch = prefill["pitch"]
-    assert len(pitch.splitlines()) == 5 and prefill["position"] == "户部尚书"
-    filled = (
-        pitch.replace("臣，＿＿＿＿＿＿＿＿＿＿，请为陛下掌管", "臣，一名靠咖啡续命的程序员，请为陛下掌管")
-        .replace("上任第一把火：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿", "上任第一把火：彻查每一枚 Token 的去向，顺便把咖啡钱列入研发支出。")
-        .replace("若陛下不准，臣就：＿＿＿＿＿＿＿＿＿＿＿＿＿＿", "若陛下不准，臣就：回评论区继续摸鱼，并每天来问一次。")
-    )
-    assert "＿" not in filled
-    app = make_application(config, {"position": "户部尚书", "pitch": filled})
+def test_two_sections_are_cleaned_scored_and_quoted(config: BotConfig) -> None:
+    app = make_application(config)
     cleaned = cleaned_application_fields(app)
-    assert "【臣的投名状】" not in cleaned["pitch"] and "把横线换成" not in cleaned["pitch"] and "＿" not in cleaned["pitch"]
-    assert cleaned["pitch"].splitlines() == [
-        "臣，一名靠咖啡续命的程序员，请为陛下掌管户部·户部尚书。",
-        "上任第一把火：彻查每一枚 Token 的去向，顺便把咖啡钱列入研发支出。",
-        "若陛下不准，臣就：回评论区继续摸鱼，并每天来问一次。",
-    ]
-    assert fallback_memorial_quote(app).startswith("臣，一名靠咖啡续命的程序员")
+    assert cleaned["life_story"] == app.life_story and cleaned["sincere_request"] == app.sincere_request
+    assert fallback_memorial_quote(app).startswith("臣本布衣，躬耕于评论区")
+    # 历史缓存里的旧表格底纹仍可容错忽略，不影响两段新正文。
+    assert strip_scaffold_text("【臣的投名状】\n（把横线换成你的话）\n臣，＿＿\n臣有两把刷子。") == "臣有两把刷子。"
 
-    llm = MockLLM([approve_payload(memorial_quote="【臣的投名状】")])  # 模型误摘模板标题
+    quote = "再把臣的咖啡钱列入研发支出"
+    llm = MockLLM([approve_payload(memorial_quote=quote)])  # 摘句来自第二段「真诚申请」
     engine = ReviewEngine(config, llm, roll_source=fail_roll)
     result = engine.review(app, make_applicant(), snapshot(config))
     prompt = llm.calls[0].messages[0]["content"]
-    assert "（把横线换成你的话" not in prompt and "臣，＿＿" not in prompt
-    assert "臣，一名靠咖啡续命的程序员" in prompt and "上任第一把火：彻查每一枚 Token 的去向" in prompt
-    assert result.raw.memorial_quote.startswith("臣，一名靠咖啡续命的程序员")
-    assert "【臣的投名状】" not in result.raw.memorial_quote
-    # 完全没填的纯模板正文会被清空，AI 不会把预填提示当申请内容。
-    untouched = make_application(config, {"position": "户部尚书", "pitch": prefill["pitch"]})
-    assert cleaned_application_fields(untouched)["pitch"] == ""
+    assert '"life_story"' in prompt and '"sincere_request"' in prompt
+    assert "臣本布衣，躬耕于评论区" in prompt and "臣斗胆请为户部尚书" in prompt
+    assert result.raw.memorial_quote == quote
 
 
 def test_reject_and_lottery_miss_roll_boundary(config: BotConfig) -> None:

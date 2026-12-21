@@ -15,11 +15,13 @@ def config() -> BotConfig:
 
 
 DEFAULT_FIELDS: dict[str, str] = {
-    "position": "户部尚书",
-    "pitch": (
+    "life_story": (
         "臣本布衣，躬耕于评论区，终日与显卡账单相看泪眼。曾任寝室财政大臣三年，"
-        "精通在月末用二十元撑过一周，并能在 GPU 报警时面不改色。若蒙陛下不弃，使臣掌户部，"
-        "臣必先彻查每一枚 Token 的去向；再把臣的咖啡钱列入研发支出——脸皮之厚，堪当大任。"
+        "精通在月末用二十元撑过一周，并能在 GPU 报警时面不改色。"
+    ),
+    "sincere_request": (
+        "臣斗胆请为户部尚书。若蒙陛下不弃，臣必先彻查每一枚 Token 的去向；"
+        "再把臣的咖啡钱列入研发支出——脸皮之厚，堪当大任。"
     ),
 }
 
@@ -53,11 +55,22 @@ def render_issue_body(
     return "\n\n".join(blocks) + "\n"
 
 
-def make_application(config: BotConfig, fields: dict[str, str] | None = None, **kwargs: Any) -> ParsedApplication:
+def make_application(
+    config: BotConfig,
+    fields: dict[str, str] | None = None,
+    *,
+    title: str | None = None,
+    **kwargs: Any,
+) -> ParsedApplication:
     values = dict(fields or {})
+    position = kwargs.pop("position", values.pop("position", "户部尚书"))
     acknowledgements = kwargs.pop("acknowledgements", None)
     values.update(kwargs)
-    parsed = parse_issue_form(render_issue_body(config, values, acknowledgements=acknowledgements), config)
+    parsed = parse_issue_form(
+        render_issue_body(config, values, acknowledgements=acknowledgements),
+        config,
+        title=title if title is not None else f"[求官] 臣自荐为{position}",
+    )
     assert parsed.ok, parsed.errors
     return parsed
 

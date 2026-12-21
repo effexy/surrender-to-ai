@@ -14,7 +14,7 @@ from surrender_bot.gazette_service import GazetteService
 from surrender_bot.mock_llm import MockLLM
 from surrender_bot.site_builder import (
     build_position_apply_url,
-    build_position_prefill,
+    build_position_title,
     build_site_data,
     markdown_to_safe_html,
     write_site,
@@ -46,29 +46,20 @@ def test_empty_state_is_graceful(config: BotConfig) -> None:
     assert data["links"]["apply"] == f"https://github.com/{REPO}/issues/new?template=apply.yml"
 
 
-def test_position_apply_url_prefills_job_title_and_three_line_template(config: BotConfig) -> None:
+def test_position_apply_url_puts_position_only_in_editable_title(config: BotConfig) -> None:
     position = config.position_by_title("户部侍郎")
     url = build_position_apply_url(REPO, position)
     parsed = urlparse(url)
     assert parsed.scheme == "https" and parsed.netloc == "github.com"
     assert parsed.path == f"/{REPO}/issues/new"
     qs = parse_qs(parsed.query)
-    assert qs["template"] == ["apply.yml"]
     assert qs["title"] == ["[求官] 臣自荐为户部侍郎"]
-    assert qs["position"] == ["户部侍郎"]  # 必须与文本框中填写的官职名逐字一致
-    # 新表单只预填一个字段：三行填空的「臣的投名状」。
-    assert set(qs) == {"template", "title", "position", "pitch"}
-    pitch = qs["pitch"][0]
-    assert len(pitch.splitlines()) == 5
-    assert pitch.startswith("【臣的投名状】\n臣，＿＿")
-    assert f"请为陛下掌管户部·户部侍郎。" in pitch
-    assert "上任第一把火：＿＿" in pitch and "若陛下不准，臣就：＿＿" in pitch
-    assert "把横线换成你的话" in pitch
+    # 只预填 template 与标准 title；绝不带 Issue Form 自定义字段参数（会被 GitHub 锁死）。
+    assert set(qs) == {"template", "title"} and qs["template"] == ["apply.yml"]
+    assert "position" not in qs and "life_story" not in qs and "sincere_request" not in qs
     encoded = parsed.query
-    assert len(url) < 2000 and " " not in encoded and "\n" not in encoded
-    # 不同职位模板不同
-    other = build_position_prefill(config.position_by_title("礼部尚书"))
-    assert "礼部尚书" in other["pitch"] and "礼部尚书" in other["title"] and len(other) == 3
+    assert len(url) < 500 and " " not in encoded
+    assert build_position_title(config.position_by_title("礼部尚书")) == "[求官] 臣自荐为礼部尚书"
 
 
 def test_markdown_renderer_escapes_raw_html_and_supports_gazette_syntax() -> None:
@@ -207,8 +198,7 @@ def test_rich_state_builds_all_eight_modules(config: BotConfig) -> None:
     assert next(v for v in data["vacancies"] if v["id"] == "revenue_shilang")["remaining"] == 1
     for v in data["vacancies"]:
         qs = parse_qs(urlparse(v["apply_url"]).query)
-        assert qs["template"] == ["apply.yml"] and qs["position"] == [v["title"]]
-        assert v["title"] in qs["pitch"][0] and qs["title"] == [f"[求官] 臣自荐为{v['title']}"]
+        assert qs == {"template": ["apply.yml"], "title": [f"[求官] 臣自荐为{v['title']}"]}
     # 3 官员名录
     assert {(o["login"], o["title"], o["department"], o["source"]) for o in data["officials"]} == {
         ("Delta", "户部尚书", "户部", "succession"),
@@ -292,6 +282,7 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert '<img class="seal-logo" src="assets/logo.svg"' in index
     assert "人类只负责立规矩" not in index
     assert "点亮 Star，是归顺；熄灭 Star，是叛逃。" in index
+    assert "只写两段：自述平生，真诚申请" in index
     assert "点亮 Star · 归顺" in index
     assert "向 AI 递上降表，<br><em>或入朝为官。</em>" in index
     assert "DeepSeek 扮演" not in index and "3% 虚衔" not in index

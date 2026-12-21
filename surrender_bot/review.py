@@ -194,19 +194,22 @@ def strip_scaffold_text(value: str) -> str:
 
 def cleaned_application_fields(application: ParsedApplication) -> dict[str, str]:
     data = application.as_application_json()
-    data["pitch"] = strip_scaffold_text(data["pitch"])
+    for key in ("life_story", "sincere_request"):
+        data[key] = strip_scaffold_text(data[key])
     return data
 
 
 def fallback_memorial_quote(application: ParsedApplication, max_chars: int = 72) -> str:
-    """当模型未给出奏折摘句时，从剔除预填底纹后的正文中确定性截取第一段。"""
+    """当模型未给出奏折摘句时，从自述平生、真诚申请中依次截取第一段可用文字。"""
     cleaned = cleaned_application_fields(application)
-    normalized = " ".join(cleaned["pitch"].split()).strip()
-    if not normalized:
-        return ""
-    if len(normalized) <= max_chars:
-        return normalized
-    return normalized[: max_chars - 1].rstrip() + "…"
+    for key in ("life_story", "sincere_request"):
+        normalized = " ".join(cleaned[key].split()).strip()
+        if not normalized:
+            continue
+        if len(normalized) <= max_chars:
+            return normalized
+        return normalized[: max_chars - 1].rstrip() + "…"
+    return ""
 
 
 def memorial_quote_is_verbatim(quote: str, application: ParsedApplication) -> bool:
@@ -215,7 +218,7 @@ def memorial_quote_is_verbatim(quote: str, application: ParsedApplication) -> bo
         return re.sub(r"[\W_]+", "", text, flags=re.UNICODE)
 
     cleaned = cleaned_application_fields(application)
-    haystack = normalize(cleaned["pitch"])
+    haystack = normalize(cleaned["life_story"] + cleaned["sincere_request"])
     parts = [normalize(part) for part in re.split(r"…+|\.{3,}|⋯+", quote)]
     parts = [part for part in parts if part]
     return bool(parts) and bool(haystack) and all(part in haystack for part in parts)

@@ -18,27 +18,14 @@ from .state_store import StateSnapshot
 REVIEW_STATUSES = {"approve", "waitlist", "waitlist_honorary", "reject", "honorary"}
 WEEKDAYS_CN = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
-def build_position_prefill(position: Position) -> dict[str, str]:
-    """为某个空缺职位生成一段「三行填空」的求官宣言（键名对应 apply.yml 的字段 id）。"""
-    pitch = "\n".join(
-        [
-            "【臣的投名状】",
-            f"臣，＿＿＿＿＿＿＿＿＿＿，请为陛下掌管{position.department_name}·{position.title}。",
-            "上任第一把火：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿",
-            "若陛下不准，臣就：＿＿＿＿＿＿＿＿＿＿＿＿＿＿",
-            "（把横线换成你的话：先说你是谁，再说上任第一把火，最后说陛下不准你咋办；越离谱越好）",
-        ]
-    )
-    return {
-        "title": f"[求官] 臣自荐为{position.title}",
-        "position": position.title,
-        "pitch": pitch,
-    }
+def build_position_title(position: Position) -> str:
+    """意向官职放在可自由编辑的 Issue 标题里，避免 URL 预填 Issue Form 字段被锁死。"""
+    return f"[求官] 臣自荐为{position.title}"
 
 
 def build_position_apply_url(repository: str, position: Position) -> str:
-    """生成带预填参数的 GitHub Issue Form 链接。"""
-    params = {"template": "apply.yml", **build_position_prefill(position)}
+    """只预填标准 title 与模板名；两段正文由申请人自由书写，不被 URL 字段预填锁住。"""
+    params = {"template": "apply.yml", "title": build_position_title(position)}
     return f"https://github.com/{repository}/issues/new?" + urlencode(params, quote_via=quote, safe="")
 
 

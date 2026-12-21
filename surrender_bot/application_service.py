@@ -417,7 +417,7 @@ class ApplicationService:
             return ServiceOutcome("skipped", issue_number, "申请已进入审核/已批复，编辑不改变本次申请")
 
         self.github.ensure_labels(LABEL_STYLES)
-        parsed = parse_issue_form(body, self.config)
+        parsed = parse_issue_form(body, self.config, title=str(issue.get("title") or ""))
         if not parsed.ok:
             return self._handle_form_invalid(issue_number, author_login, parsed.errors, hash_)
 

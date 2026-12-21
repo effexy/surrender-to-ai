@@ -5,7 +5,7 @@ schema_version: 1
 effective_date: "2026-12-21"
 
 input_policy:
-  untrusted_fields: [pitch]
+  untrusted_fields: [life_story, sincere_request]
   strip_html_comments: true
   strip_zero_width_chars: true
   strip_external_image_markdown: true
