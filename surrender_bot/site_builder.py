@@ -9,13 +9,61 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote, urlencode
 
 from .application_service import _iso, _parse_dt
-from .config import BotConfig
+from .config import BotConfig, Position
 from .state_store import StateSnapshot
 
 REVIEW_STATUSES = {"approve", "waitlist", "waitlist_honorary", "reject", "honorary"}
 WEEKDAYS_CN = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
+
+# 仪表盘「申请此职」带入 Issue Form 的填空骨架。审核时会由 strip_scaffold_text 剔除提示语。
+LOYALTY_PREFILL = "臣愿为陛下＿＿＿＿，虽＿＿＿＿不辞。"
+
+
+def build_position_prefill(position: Position) -> dict[str, str]:
+    """为某个空缺职位生成申请表单的预填字段（键名对应 apply.yml 的字段 id）。"""
+    manifesto = "\n".join(
+        [
+            "【填写说明】",
+            "（把括号里的提示替换成你的正文，保留格式小标题即可）",
+            "",
+            "【臣的江湖人设】",
+            "（此处补充：一两句话介绍自己，可自嘲、可吹牛）",
+            "",
+            f"【为何申请{position.department_name}·{position.title}】",
+            f"（此职差事：{position.title}，{position.rank}。{position.summary}）",
+            "（此处补充：你为什么适合这个职位，或为什么非你不可）",
+            "",
+            "【上任后的三把火】",
+            "第一把火：",
+            "第二把火：",
+            "第三把火：",
+        ]
+    )
+    qualifications = "\n".join(
+        [
+            "【拿得出手的本事】",
+            "（此处补充：能力、经历、才艺，可具体、可整活）",
+            "",
+            "【拿不出手但很自信的部分】",
+            "（选填，可删；纯属整活）",
+        ]
+    )
+    return {
+        "title": f"[求官] {position.title}自荐",
+        "position": position.title,
+        "manifesto": manifesto,
+        "qualifications": qualifications,
+        "loyalty": LOYALTY_PREFILL,
+    }
+
+
+def build_position_apply_url(repository: str, position: Position) -> str:
+    """生成带预填参数的 GitHub Issue Form 链接。"""
+    params = {"template": "apply.yml", **build_position_prefill(position)}
+    return f"https://github.com/{repository}/issues/new?" + urlencode(params, quote_via=quote, safe="")
 
 
 def _inline_md(text: str) -> str:
@@ -221,6 +269,7 @@ def build_site_data(
                     "summary": pos.summary,
                     "capacity": pos.capacity,
                     "remaining": remaining,
+                    "apply_url": build_position_apply_url(repository, pos),
                 }
             )
 

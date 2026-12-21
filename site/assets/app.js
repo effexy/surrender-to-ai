@@ -69,7 +69,7 @@
         <div class="vacancy-top"><span class="vacancy-dept">${esc(v.department)}</span><span class="seats-left">余 ${num(v.remaining)} 席</span></div>
         <h3 class="vacancy-title">${esc(v.title)}</h3>
         <p class="vacancy-desc">${esc(v.summary)}</p>
-        <div class="vacancy-foot"><span class="vacancy-rank">${esc(v.rank)} · ${esc(v.tier === "head" ? "主官" : v.tier === "deputy" ? "副官" : "属官")}</span><a class="mini-btn" href="${esc(DATA.links.apply)}" target="_blank" rel="noopener">申请此职 →</a></div>
+        <div class="vacancy-foot"><span class="vacancy-rank">${esc(v.rank)} · ${esc(v.tier === "head" ? "主官" : v.tier === "deputy" ? "副官" : "属官")}</span><a class="mini-btn" href="${esc(v.apply_url || DATA.links.apply)}" target="_blank" rel="noopener">申请此职 →</a></div>
       </article>`).join("") : empty("朝班已满，三十六席俱在；仍可通过招贤申请，优异者入候补。");
 
     // ③ 官员名录

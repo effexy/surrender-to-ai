@@ -93,6 +93,8 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 - `dist/daily/YYYY-MM-DD.html`：每期邸报存档页，Markdown 经先转义后渲染的有限语法转换；
 - `dist/assets/*`：样式与渲染脚本（所有动态文本经 HTML 转义）。
 
+招贤榜每个空缺职位的「申请此职」使用专属 `apply_url`，按 GitHub Issue Form 的字段 `id` 预填：`template=apply.yml`、`title`、`position`（精确匹配下拉选项）、`manifesto`、`qualifications`、`loyalty`。预填骨架会带入该职位的部门、品级与职责简介，申请人只需替换括号提示并补全「三把火」。审核前 `review.py` 的 `strip_scaffold_text` / `cleaned_application_fields` 会剔除模板小标题、括号提示、空的把火条目与未填写的忠诚宣言占位线，AI 不会把表格底纹当成申请内容，奏折摘录也不会摘到提示语。
+
 部署：仓库 **Settings → Pages → Build and deployment → Source 选择 GitHub Actions**，之后 `Deploy dashboard` 会在 push main 或 Review/Snapshot/Gazette 工作流成功后自动构建部署。默认地址 `https://effexy.github.io/surrender-to-ai/`。
 
 ## 待实现

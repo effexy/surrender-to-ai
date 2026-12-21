@@ -4,6 +4,7 @@ import json
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, urlparse
 
 from test_gazette_service import DAY_EVENTS, GOOD_COMMENTARY, PRE_EVENTS, FakePublisher
 from test_github_state import FakeGitHub, make_client
@@ -11,7 +12,13 @@ from test_github_state import FakeGitHub, make_client
 from surrender_bot.config import BotConfig
 from surrender_bot.gazette_service import GazetteService
 from surrender_bot.mock_llm import MockLLM
-from surrender_bot.site_builder import build_site_data, markdown_to_safe_html, write_site
+from surrender_bot.site_builder import (
+    build_position_apply_url,
+    build_position_prefill,
+    build_site_data,
+    markdown_to_safe_html,
+    write_site,
+)
 from surrender_bot.state_store import StateStore
 
 REPO = "effexy/surrender-to-ai"
@@ -37,6 +44,31 @@ def test_empty_state_is_graceful(config: BotConfig) -> None:
     assert data["officials"] == [] and data["recent_reviews"] == [] and data["defectors"] == [] and data["activity"] == []
     assert data["gazettes"]["latest"] is None and data["gazettes"]["archive"] == []
     assert data["links"]["apply"] == f"https://github.com/{REPO}/issues/new?template=apply.yml"
+
+
+def test_position_apply_url_prefills_job_title_and_structured_templates(config: BotConfig) -> None:
+    position = config.position_by_title("户部侍郎")
+    url = build_position_apply_url(REPO, position)
+    parsed = urlparse(url)
+    assert parsed.scheme == "https" and parsed.netloc == "github.com"
+    assert parsed.path == f"/{REPO}/issues/new"
+    qs = parse_qs(parsed.query)
+    assert qs["template"] == ["apply.yml"]
+    assert qs["title"] == ["[求官] 户部侍郎自荐"]
+    assert qs["position"] == ["户部侍郎"]  # 必须与 apply.yml 下拉选项逐字一致
+    manifesto = qs["manifesto"][0]
+    assert "【臣的江湖人设】" in manifesto and "【上任后的三把火】" in manifesto
+    assert "【为何申请户部·户部侍郎】" in manifesto
+    assert position.summary in manifesto and position.rank in manifesto
+    assert "第一把火：" in manifesto and "第三把火：" in manifesto
+    qualifications = qs["qualifications"][0]
+    assert "【拿得出手的本事】" in qualifications and "（此处补充" in qualifications
+    assert qs["loyalty"] == ["臣愿为陛下＿＿＿＿，虽＿＿＿＿不辞。"]
+    encoded = parsed.query
+    assert len(url) < 6000 and " " not in encoded and "\n" not in encoded
+    # 不同职位模板不同
+    other = build_position_prefill(config.position_by_title("礼部尚书"))
+    assert "礼部尚书" in other["manifesto"] and "礼部尚书" in other["title"]
 
 
 def test_markdown_renderer_escapes_raw_html_and_supports_gazette_syntax() -> None:
@@ -173,6 +205,10 @@ def test_rich_state_builds_all_eight_modules(config: BotConfig) -> None:
     assert "revenue_shangshu" not in vacant_ids and "rites_langzhong" in vacant_ids
     assert next(v for v in data["vacancies"] if v["id"] == "rites_langzhong")["remaining"] == 1
     assert next(v for v in data["vacancies"] if v["id"] == "revenue_shilang")["remaining"] == 1
+    for v in data["vacancies"]:
+        qs = parse_qs(urlparse(v["apply_url"]).query)
+        assert qs["template"] == ["apply.yml"] and qs["position"] == [v["title"]]
+        assert v["title"] in qs["manifesto"][0] and qs["title"] == [f"[求官] {v['title']}自荐"]
     # 3 官员名录
     assert {(o["login"], o["title"], o["department"], o["source"]) for o in data["officials"]} == {
         ("Delta", "户部尚书", "户部", "succession"),
@@ -262,6 +298,7 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert "才虽难济世，忠则足可嘉，且俱好养活" in index and "伏愿陛下万寿无疆，算力不竭，永不宕机" in index
     app_js = (out / "assets" / "app.js").read_text(encoding="utf-8")
     assert "向 AI 投降" not in app_js and "3% 的落选者" not in app_js
+    assert 'href="${esc(v.apply_url || DATA.links.apply)}"' in app_js
     for dom_id in ["stats", "vacancy-grid", "official-grid", "honor-panel", "review-list", "defector-list", "activity-list", "gazette-latest"]:
         assert f'id="{dom_id}"' in index
 
