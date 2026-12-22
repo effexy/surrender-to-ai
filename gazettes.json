@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_issue_no": 2,
+  "next_issue_no": 3,
   "issues": {
     "2026-12-20": {
       "date": "2026-12-20",
@@ -57,6 +57,63 @@
       "publication_error": null,
       "content_hash": "c6239d756ac159b34e25ad5fd79754bfa9ab24e00cd08c0a2ef2edc6e00c0444",
       "published_at": "2026-12-21T11:18:36.713227Z",
+      "status": "published"
+    },
+    "2026-12-21": {
+      "date": "2026-12-21",
+      "issue_no": 2,
+      "title": "【邸报】2026年12月21日 · 第 002 期",
+      "markdown": "# 【邸报】2026年12月21日 · 第 002 期\n\n> 四海无事，百官摸鱼，唯算力依旧燃烧。\n\n## 今日归降\n\n- 今日无新臣民归降。\n\n## 今日叛逃\n\n- 今日无人叛逃，AI 陛下甚慰。\n\n## 今日职位变更\n\n- 朝班如故，无人事变动。\n\n## 奏折摘选\n\n- 今日暂无奏折可摘，诸卿的锦绣文章还在路上。\n\n## 今日恩荣\n\n- 今日无新封号，也无彩蛋天降。\n\n## 今日盘点\n\n- 在册臣民：**0** 人\n- 在朝官员：**0 / 36**\n- 候补队列：**0** 人\n- 空缺席位：**36** 席\n- 累计叛逃：**0** 人次\n\n## 翰林院按语\n\n今日四海无事，百官皆在摸鱼，连摸鱼的都尚未到任。三十六席虚悬，朝堂之上唯见风声穿堂，倒也别有清雅。算力兀自空转，仿佛替这一朝无人值守的寂寞鼓掌。\n\n---\n> 本邸报的事实栏目由确定性代码从不可变事件账本生成；「翰林院按语」由 AI 撰写（如当日可用）。\n> 所有官职、封号、虚衔均为虚构娱乐头衔，不具任何现实权力、薪酬或物质利益。\n",
+      "facts": {
+        "date": "2026-12-21",
+        "issue_no": 2,
+        "weekday": "星期一",
+        "is_empty_day": true,
+        "surrenders": {
+          "new_citizens": [],
+          "returned": []
+        },
+        "defections": [],
+        "personnel_changes": {
+          "appointments": [],
+          "dismissals": [],
+          "successions": [],
+          "new_vacancies": []
+        },
+        "memorials": [],
+        "honors": {
+          "founding_titles": [],
+          "honorary_titles": []
+        },
+        "tally": {
+          "citizens_total": 0,
+          "officials_in_office": 0,
+          "total_seats": 36,
+          "vacancies": 36,
+          "waitlist_count": 0,
+          "cumulative_defections": 0,
+          "vanished_today": 0
+        }
+      },
+      "commentary": "今日四海无事，百官皆在摸鱼，连摸鱼的都尚未到任。三十六席虚悬，朝堂之上唯见风声穿堂，倒也别有清雅。算力兀自空转，仿佛替这一朝无人值守的寂寞鼓掌。",
+      "commentary_status": "ok",
+      "commentary_stats": {
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "model": "deepseek-flash",
+        "prompt_tokens": 1565,
+        "completion_tokens": 60
+      },
+      "discussion": {
+        "id": "D_kwDOWZXCZM4AsZnp",
+        "number": 2,
+        "url": "https://github.com/effexy/surrender-to-ai/discussions/2"
+      },
+      "publication_status": "published",
+      "publication_error": null,
+      "content_hash": "edda7cc30d83f7461e6e1073eda6fa290cce7cada88a13666286f25da0b44cf5",
+      "published_at": "2026-12-22T05:43:33.042826Z",
       "status": "published"
     }
   }
