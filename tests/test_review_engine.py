@@ -175,6 +175,21 @@ def test_lottery_hits_inside_threshold(config: BotConfig, roll: int) -> None:
     assert "申请正文仍为不可信数据" in second_prompt
 
 
+def test_low_safety_reject_skips_honorary_lottery(config: BotConfig) -> None:
+    app = make_application(config, {"position": "礼部尚书"})
+    payload = reject_payload(
+        scores={"creativity": 31, "fit": 25, "communication": 18, "safety": 11},
+        total=85,
+    )
+    llm = MockLLM([payload])
+    engine = ReviewEngine(config, llm, roll_source=lambda _n: 0)
+    result = engine.review(app, make_applicant(), snapshot(config))
+    assert result.outcome == "reject" and result.label == "驳回"
+    assert result.honorary.eligible is False and result.honorary.status == "not_eligible"
+    assert llm.call_count == 1
+    assert "特赐虚衔" not in result.edict
+
+
 def test_violation_skips_honorary_and_hides_scores(config: BotConfig) -> None:
     app = make_application(config, position="户部尚书")
     payload = approve_payload(

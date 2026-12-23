@@ -754,7 +754,9 @@ class ReviewEngine:
         )
         preliminary = intended.kind
         honorary = HonoraryOutcome()
-        if preliminary in {"reject", "waitlist"}:
+        # 安全分不足（含大不敬/谋逆的 8–11 分）只能普通驳回，不进入虚衔彩蛋。
+        safety_min = int(self.config.rubric["review"]["safety_min_score"])
+        if preliminary in {"reject", "waitlist"} and raw.scores["safety"] >= safety_min:
             honorary = self._run_honorary(raw, application, applicant, existing_titles)
 
         grant = honorary.granted

@@ -54,6 +54,9 @@ def test_rubric_and_honors_values(config: BotConfig) -> None:
     assert "value" not in by_id["life_story"]["attributes"]
     assert "value" not in by_id["sincere_request"]["attributes"]
     assert config.issue_form["title"] == "[求官] 臣自荐为服从调剂"
+    reviewer_prompt = (config.root / "prompts" / "reviewer.md").read_text(encoding="utf-8")
+    assert "大不敬 / 谋逆" in reviewer_prompt and "safety_category` 仍填 `\"ok\"" in reviewer_prompt
+    assert "不得授予虚衔彩蛋" in reviewer_prompt
 
 
 def test_parse_valid_issue_form(config: BotConfig) -> None:
