@@ -35,13 +35,13 @@
       "login": "ffx-ir",
       "display_name": null,
       "joined_at": "2026-12-23T04:38:10Z",
-      "status": "pending",
-      "title": "",
-      "reason": "",
+      "status": "sealed",
+      "title": "开国从龙功臣·艾弗艾尔星使",
+      "reason": "将 ffx-ir 拆作艾弗艾弗艾克斯艾尔，取星使之名，谐音洋气又带点天文探索的洒脱。",
       "reserved_at": "2026-12-23T05:04:48.419294Z",
-      "sealed_at": null,
-      "model": "",
-      "attempts": 0
+      "sealed_at": "2026-12-23T05:05:10.173355Z",
+      "model": "deepseek-flash",
+      "attempts": 1
     }
   }
 }
