@@ -41,7 +41,7 @@ python3.12 -m venv .venv
 流程：
 
 1. 读取 live 事件 → 表单解析与格式预检（失败则评论退件、打 `表单有误`、关闭）；
-2. 拉取用户公开信息、检查是否 Star、结合 `state` 中历史记录检查注册天数/待审/限额/冷却/在朝（失败 → `未受理`）；
+2. 拉取用户公开信息、检查是否 Star、结合 `state` 中历史记录检查待审/在朝等资格（失败 → `未受理`）；账号注册天数、滚动提交次数与驳回冷却限制当前暂停启用；
 3. 向 `state` 写入 `pending` 记录；
 4. 从 `state` 计算实时空缺、已占用封号/虚衔 → 调用 `ReviewEngine`；
 5. 落账：`officials.json` / `waitlist.json` / `honorary_titles.json` / `applications.json` / `events.jsonl` / `reviews.jsonl`；

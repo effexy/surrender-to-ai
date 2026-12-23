@@ -435,8 +435,9 @@ def test_precheck_basic_rules(config: BotConfig) -> None:
     assert codes == set()  # 不再设置账号注册天数门槛
     codes = {i.code for i in check_applicant_eligibility(config, good, pending_count=1)}
     assert codes == {"pending_exists"}
+    # 滚动提交次数限制当前关闭：窗口内已有 2 次申请也不拦。
     codes = {i.code for i in check_applicant_eligibility(config, good, submissions_in_window=2)}
-    assert codes == {"rate_limited"}
+    assert codes == set()
     codes = {i.code for i in check_applicant_eligibility(config, good, in_office=True)}
     assert codes == {"already_in_office"}
     now = datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc)
@@ -444,8 +445,31 @@ def test_precheck_basic_rules(config: BotConfig) -> None:
         i.code
         for i in check_applicant_eligibility(config, good, now=now, last_rejected_at=now - timedelta(hours=23))
     }
-    assert codes == {"cooldown"}
+    # 驳回冷却当前关闭：23 小时前被驳回也可立即再次申请。
+    assert codes == set()
     assert check_applicant_eligibility(config, good, now=now, last_rejected_at=now - timedelta(hours=24)) == []
+
+
+def test_rate_limit_and_cooldown_can_be_reenabled(config: BotConfig) -> None:
+    limits = config.rubric["limits"]
+    old_max = limits["max_submissions_per_user_per_rolling_days"]
+    old_cooldown = limits["cooldown_after_rejection_hours"]
+    now = datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc)
+    try:
+        limits["max_submissions_per_user_per_rolling_days"] = 2
+        limits["cooldown_after_rejection_hours"] = 24
+        codes = {i.code for i in check_applicant_eligibility(config, make_applicant(), submissions_in_window=2)}
+        assert codes == {"rate_limited"}
+        codes = {
+            i.code
+            for i in check_applicant_eligibility(
+                config, make_applicant(), now=now, last_rejected_at=now - timedelta(hours=23)
+            )
+        }
+        assert codes == {"cooldown"}
+    finally:
+        limits["max_submissions_per_user_per_rolling_days"] = old_max
+        limits["cooldown_after_rejection_hours"] = old_cooldown
 
 
 def test_review_rejects_unparsed_application_before_llm(config: BotConfig) -> None:

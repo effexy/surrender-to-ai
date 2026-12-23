@@ -81,15 +81,17 @@ def check_applicant_eligibility(
         issues.append(PrecheckIssue("already_in_office", "足下已在朝为官，无需重复求官；若想升迁，请静候考核制度。"))
     if pending_count >= int(limits["max_pending_applications_per_user"]):
         issues.append(PrecheckIssue("pending_exists", "足下已有申请正在审核或已在候补队列中，请耐心等待，无需重复提交。"))
-    if submissions_in_window >= int(limits["max_submissions_per_user_per_rolling_days"]):
+    max_submissions = limits.get("max_submissions_per_user_per_rolling_days")
+    if max_submissions is not None and submissions_in_window >= int(max_submissions):
         issues.append(
             PrecheckIssue(
                 "rate_limited",
                 f"最近 {limits['rolling_window_days']} 天内提交次数已达上限，请稍后再来。",
             )
         )
-    if last_rejected_at is not None and now is not None:
-        cooldown = timedelta(hours=float(limits["cooldown_after_rejection_hours"]))
+    cooldown_hours = float(limits.get("cooldown_after_rejection_hours") or 0)
+    if last_rejected_at is not None and now is not None and cooldown_hours > 0:
+        cooldown = timedelta(hours=cooldown_hours)
         if now - last_rejected_at < cooldown:
             ready = last_rejected_at + cooldown
             issues.append(PrecheckIssue("cooldown", f"驳回冷却期未满，请于 {ready.isoformat()} 后再试。"))

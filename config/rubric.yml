@@ -136,9 +136,11 @@ limits:
   require_star_to_apply: true
   allow_bot_accounts: false
   max_pending_applications_per_user: 1
-  max_submissions_per_user_per_rolling_days: 2
+  # 暂不启用滚动提交次数限制（null = 关闭）；以后恢复填正整数。
+  max_submissions_per_user_per_rolling_days: null
   rolling_window_days: 7
-  cooldown_after_rejection_hours: 24
+  # 暂不启用驳回冷却（0 = 关闭）；以后恢复填小时数。
+  cooldown_after_rejection_hours: 0
   in_office_officials_may_reapply: false
   defected_former_officials_may_reapply_after_return: true
   duplicate_body_hash_policy: "do not re-review while previous decision is final"
