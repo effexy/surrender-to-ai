@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "founders": {
+    "1": {
+      "order": 1,
+      "user_id": 38530078,
+      "login": "effexy",
+      "display_name": null,
+      "joined_at": "2026-12-23T04:24:16Z",
+      "status": "pending",
+      "title": "",
+      "reason": "",
+      "reserved_at": "2026-12-23T05:04:48.419294Z",
+      "sealed_at": null,
+      "model": "",
+      "attempts": 0
+    },
+    "2": {
+      "order": 2,
+      "user_id": 90120870,
+      "login": "SuoSiFire",
+      "display_name": null,
+      "joined_at": "2026-12-23T04:27:19Z",
+      "status": "pending",
+      "title": "",
+      "reason": "",
+      "reserved_at": "2026-12-23T05:04:48.419294Z",
+      "sealed_at": null,
+      "model": "",
+      "attempts": 0
+    },
+    "3": {
+      "order": 3,
+      "user_id": 372581769,
+      "login": "ffx-ir",
+      "display_name": null,
+      "joined_at": "2026-12-23T04:38:10Z",
+      "status": "pending",
+      "title": "",
+      "reason": "",
+      "reserved_at": "2026-12-23T05:04:48.419294Z",
+      "sealed_at": null,
+      "model": "",
+      "attempts": 0
+    }
+  }
+}

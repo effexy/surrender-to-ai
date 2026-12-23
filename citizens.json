@@ -1,7 +1,56 @@
 {
   "schema_version": 1,
-  "next_ordinal": 1,
-  "citizens": {},
-  "last_snapshot_at": "2026-12-23T02:21:09.469545Z",
-  "last_snapshot_count": 0
+  "next_ordinal": 4,
+  "citizens": {
+    "38530078": {
+      "user_id": 38530078,
+      "login": "effexy",
+      "ordinal": 1,
+      "status": "active",
+      "first_starred_at": "2026-12-23T04:24:16Z",
+      "last_starred_at": "2026-12-23T04:24:16Z",
+      "first_seen_at": "2026-12-23T05:04:48.419294Z",
+      "last_seen_at": "2026-12-23T05:04:48.419294Z",
+      "defection_count": 0,
+      "is_founder": true,
+      "missing_snapshots": 0,
+      "missing_since": null,
+      "last_defected_at": null,
+      "returned_at": null
+    },
+    "90120870": {
+      "user_id": 90120870,
+      "login": "SuoSiFire",
+      "ordinal": 2,
+      "status": "active",
+      "first_starred_at": "2026-12-23T04:27:19Z",
+      "last_starred_at": "2026-12-23T04:27:19Z",
+      "first_seen_at": "2026-12-23T05:04:48.419294Z",
+      "last_seen_at": "2026-12-23T05:04:48.419294Z",
+      "defection_count": 0,
+      "is_founder": true,
+      "missing_snapshots": 0,
+      "missing_since": null,
+      "last_defected_at": null,
+      "returned_at": null
+    },
+    "372581769": {
+      "user_id": 372581769,
+      "login": "ffx-ir",
+      "ordinal": 3,
+      "status": "active",
+      "first_starred_at": "2026-12-23T04:38:10Z",
+      "last_starred_at": "2026-12-23T04:38:10Z",
+      "first_seen_at": "2026-12-23T05:04:48.419294Z",
+      "last_seen_at": "2026-12-23T05:04:48.419294Z",
+      "defection_count": 0,
+      "is_founder": true,
+      "missing_snapshots": 0,
+      "missing_since": null,
+      "last_defected_at": null,
+      "returned_at": null
+    }
+  },
+  "last_snapshot_at": "2026-12-23T05:04:48.419294Z",
+  "last_snapshot_count": 3
 }
