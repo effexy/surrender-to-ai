@@ -57,6 +57,8 @@ def test_rubric_and_honors_values(config: BotConfig) -> None:
     reviewer_prompt = (config.root / "prompts" / "reviewer.md").read_text(encoding="utf-8")
     assert "大不敬 / 谋逆" in reviewer_prompt and "safety_category` 仍填 `\"ok\"" in reviewer_prompt
     assert "不得授予虚衔彩蛋" in reviewer_prompt
+    assert "必须是严厉呵斥，不是普通幽默驳回" in reviewer_prompt
+    assert "不得写“下次再来”“回去练练”“补一份好申请或可再议”" in reviewer_prompt
 
 
 def test_parse_valid_issue_form(config: BotConfig) -> None:
