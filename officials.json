@@ -15,6 +15,21 @@
         "issue_number": 3,
         "source": "imperial_exam"
       }
+    ],
+    "academy_bianxiu": [
+      {
+        "user_id": 90120870,
+        "login": "SuoSiFire",
+        "position_id": "academy_bianxiu",
+        "title": "编修",
+        "rank": "正七品",
+        "tier": "officer",
+        "department_id": "academy",
+        "department": "翰林院",
+        "appointed_at": "2026-12-23T04:31:11.363147Z",
+        "issue_number": 4,
+        "source": "imperial_exam"
+      }
     ]
   },
   "history": [
@@ -30,6 +45,20 @@
       "department_id": "rites",
       "department": "礼部",
       "issue_number": 3,
+      "source": "imperial_exam"
+    },
+    {
+      "type": "appointed",
+      "at": "2026-12-23T04:31:11.363147Z",
+      "user_id": 90120870,
+      "login": "SuoSiFire",
+      "position_id": "academy_bianxiu",
+      "title": "编修",
+      "rank": "正七品",
+      "tier": "officer",
+      "department_id": "academy",
+      "department": "翰林院",
+      "issue_number": 4,
       "source": "imperial_exam"
     }
   ]
