@@ -88,6 +88,8 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 
 `site/` 为静态前端源码（无框架、无外部 CDN）：`index.html`、`assets/style.css`、`assets/app.js`。`scripts/publish_site.py` 使用 `GITHUB_TOKEN` 读取 `state` 分支，生成：
 
+页面生成为 `data.js` 加构建时间查询串（`data.js?v=…`）以绕过 Pages CDN 对旧账本的缓存。`pages.yml` 在 `deploy-pages` 遇到 GitHub artifact 读取瞬时失败时，等待 20 秒自动重试一次。触发仍为 main push、审核/快照/邸报工作流成功后的 `workflow_run` 与 `workflow_dispatch`。
+
 - `dist/index.html`：8 模块单页壳；顺序为今日朝堂 → 在朝诸公（官员名录） → **吏部朱批** → 招贤榜 → 荣誉名录 → 叛逃榜 → 朝堂动态 → 每日邸报；产品名统一为 **观礼台**；
 - `dist/data.js`：`window.__SURRENDER_DATA__` 公开快照（总览、吏部朱批、招贤榜、官员、荣誉、叛逃榜、动态、邸报索引）；每条 `recent_reviews` 带 `application_text`（完整两段原文，≤500 字）或超过 500 字时 AI 摘出的搞笑 `application_excerpt`（`application_truncated=true`），以及完整 `edict_text`（AI 朱批不再截成 230 字节选）、结论、评分和授职，供左右对开奏折卡片使用；
 - `dist/daily/YYYY-MM-DD.html`：每期邸报存档页，Markdown 经先转义后渲染的有限语法转换；
