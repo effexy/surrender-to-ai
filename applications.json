@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "by_issue": {
+    "3": {
+      "issue_number": 3,
+      "user_id": 38530078,
+      "login": "effexy",
+      "submitted_at": "2026-12-23T04:25:23Z",
+      "recorded_at": "2026-12-23T04:26:04.048200Z",
+      "last_pending_at": "2026-12-23T04:26:04.048200Z",
+      "status": "pending",
+      "body_hash": "cfe601e1b0e25c50b5d93ff51d616e4a7a8daa82642f139b5144afdfa4cf98f5",
+      "target_raw": "礼部侍郎",
+      "accept_adjustment": false,
+      "position_id": "rites_shilang"
+    }
+  }
+}
