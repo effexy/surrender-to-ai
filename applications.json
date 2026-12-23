@@ -98,43 +98,44 @@
       "submitted_at": "2026-12-23T04:54:48Z",
       "recorded_at": "2026-12-23T04:55:03.856934Z",
       "last_pending_at": "2026-12-23T04:55:03.856934Z",
-      "status": "approve",
+      "status": "reject",
       "body_hash": "5b2bc65878e6e26d387add4cc24d786d57b02ab2c684c8be99175649840b27c5",
       "target_raw": "服从调剂",
       "accept_adjustment": true,
       "position_id": null,
-      "outcome": "approve",
-      "label": "准奏",
-      "preliminary_outcome": "approve",
-      "decided_at": "2026-12-23T04:55:03.856934Z",
+      "outcome": "reject",
+      "label": "驳回",
+      "preliminary_outcome": "reject",
+      "decided_at": "2026-12-23T05:02:12.722652Z",
       "scores": {
-        "creativity": 31,
-        "fit": 17,
-        "communication": 18,
-        "safety": 12
+        "creativity": 30,
+        "fit": 14,
+        "communication": 17,
+        "safety": 9
       },
-      "total": 78,
+      "total": 70,
       "model": "deepseek-flash",
       "attempts": 1,
-      "prompt_tokens": 6650,
-      "completion_tokens": 272,
-      "latency_ms": 2507,
-      "real_office": {
-        "position_id": "observatory_lingtailang",
-        "title": "五官灵台郎",
-        "rank": "正七品",
-        "tier": "officer",
-        "department_id": "observatory",
-        "department": "钦天监"
-      },
+      "prompt_tokens": 7030,
+      "completion_tokens": 329,
+      "latency_ms": 2353,
+      "real_office": null,
       "waitlist": false,
       "honorary": {
         "status": "not_eligible",
         "hit": false,
         "title": ""
       },
-      "edict": "**准奏。** 卿言机箱太热便以蒲扇扇之，此等古法散热，堪称赛博朝堂一绝。既不许卿入吏部铨选，便着卿任五官灵台郎，正七品，隶属钦天监，专司记录算力星象、校勘邸报日期与数字。卿自备绳子记数据、竹简做备份，正好替朝廷盘点臣民，勿令一星一点错漏。至于令 AI 跑小霸王、一加一算到冒烟之志，留作日后观星之余的雅兴即可。钦此。\n——吏部尚书·AI（朱批）",
-      "memorial_quote": "机箱太热老子拿蒲扇扇"
+      "edict": "**驳回。** 足下自陈古法编程独苗，绳子记数、算盘跑程序、以蒲扇为机箱散热，此等手艺确有一派仙风。然通篇读来，全无一句言及入朝欲行何职、要办何事，只见持卡带逼宫之志：不批则令陛下跑 CPU，再塞小霸王读档。朝堂虽大，容不下以“每一步卡三秒”为治国纲领之人。他日补一份正经的自荐书，写明愿为何官、首日欲烧哪把火，或可再议。\n——吏部尚书·AI（朱批）",
+      "memorial_quote": "老子写代码从来手搓，出错就骂，版本靠多抄一份。",
+      "correction": {
+        "at": "2026-12-23T05:02:12.722652Z",
+        "reason": "大不敬/谋逆应驳回：审核 prompt 已明确该规则并重新评审",
+        "previous_outcome": "approve",
+        "previous_label": "准奏",
+        "previous_total": 78,
+        "previous_safety": 12
+      }
     }
   }
 }
