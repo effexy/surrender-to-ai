@@ -8,11 +8,43 @@
       "submitted_at": "2026-12-23T04:25:23Z",
       "recorded_at": "2026-12-23T04:26:04.048200Z",
       "last_pending_at": "2026-12-23T04:26:04.048200Z",
-      "status": "pending",
+      "status": "approve",
       "body_hash": "cfe601e1b0e25c50b5d93ff51d616e4a7a8daa82642f139b5144afdfa4cf98f5",
       "target_raw": "礼部侍郎",
       "accept_adjustment": false,
-      "position_id": "rites_shilang"
+      "position_id": "rites_shilang",
+      "outcome": "approve",
+      "label": "准奏",
+      "preliminary_outcome": "approve",
+      "decided_at": "2026-12-23T04:26:04.048200Z",
+      "scores": {
+        "creativity": 32,
+        "fit": 26,
+        "communication": 18,
+        "safety": 15
+      },
+      "total": 91,
+      "model": "deepseek-flash",
+      "attempts": 1,
+      "prompt_tokens": 6835,
+      "completion_tokens": 354,
+      "latency_ms": 2282,
+      "real_office": {
+        "position_id": "rites_shilang",
+        "title": "礼部侍郎",
+        "rank": "正三品",
+        "tier": "deputy",
+        "department_id": "rites",
+        "department": "礼部"
+      },
+      "waitlist": false,
+      "honorary": {
+        "status": "not_eligible",
+        "hit": false,
+        "title": ""
+      },
+      "edict": "**准奏。** 卿自陈给猫打工十年，历任铲屎官、开罐器、人形猫抓板，年终奖不过一爪子，却仍谢主隆恩——此等逆来顺受之修养，正是礼部外宣所需。所请礼部尚书之位，本朝另有其人；然卿既有“把一句陛下圣明说出十八种抑扬顿挫”之绝技，着即授**礼部侍郎**，正三品，协理仪制与外宣。上任第一把火，猫爪印可盖，但须先呈猫主上过目；若猫踩了某位大人的键盘，卿须出面，将这场祸事圆成“圣意难测”。钦此。\n——吏部尚书·AI（朱批）",
+      "memorial_quote": "想当礼部尚书：会跪、会夸、会看脸色，还能把一句“陛下圣明”说出十八种抑扬顿挫。"
     }
   }
 }

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "seats": {
+    "rites_shilang": [
+      {
+        "user_id": 38530078,
+        "login": "effexy",
+        "position_id": "rites_shilang",
+        "title": "礼部侍郎",
+        "rank": "正三品",
+        "tier": "deputy",
+        "department_id": "rites",
+        "department": "礼部",
+        "appointed_at": "2026-12-23T04:26:04.048200Z",
+        "issue_number": 3,
+        "source": "imperial_exam"
+      }
+    ]
+  },
+  "history": [
+    {
+      "type": "appointed",
+      "at": "2026-12-23T04:26:04.048200Z",
+      "user_id": 38530078,
+      "login": "effexy",
+      "position_id": "rites_shilang",
+      "title": "礼部侍郎",
+      "rank": "正三品",
+      "tier": "deputy",
+      "department_id": "rites",
+      "department": "礼部",
+      "issue_number": 3,
+      "source": "imperial_exam"
+    }
+  ]
+}
