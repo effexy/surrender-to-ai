@@ -132,6 +132,32 @@ def _excerpt(edict: str, limit: int = 230) -> str:
     return text
 
 
+APPLICATION_DISPLAY_LIMIT = 500
+
+
+def _application_text_for_display(rec: dict[str, Any]) -> tuple[str, bool]:
+    """观礼台左侧：≤500 字直接展示完整两段；超过才用 AI 选出的搞笑摘句。"""
+    life = str(rec.get("life_story") or "").strip()
+    sincere = str(rec.get("sincere_request") or "").strip()
+    quote = str(rec.get("memorial_quote") or "").strip()
+    if life or sincere:
+        if len(life) + len(sincere) <= APPLICATION_DISPLAY_LIMIT:
+            sections = []
+            if life:
+                sections.append(f"来者何人\n{life}")
+            if sincere:
+                sections.append(f"所为何事\n{sincere}")
+            return "\n\n".join(sections), False
+        # 超过 500 字才节选；优先保留 AI 从原文里选出的搞笑金句。
+        if quote and (quote in life or quote in sincere):
+            return f"……{quote}……", True
+        return f"……{quote}……" if quote else (life + "\n\n" + sincere)[:APPLICATION_DISPLAY_LIMIT].rstrip() + "…", True
+    # 兼容尚未回填原文的旧记录：仍可展示已存的 AI 摘句。
+    if quote:
+        return quote, True
+    return ("原候补者依序递补，无须再上奏折。" if rec.get("appointment_source") == "succession" else "原折未存原文，请展开 Issue 阅卷。"), True
+
+
 def _activity_entry(event: dict[str, Any]) -> tuple[str, str] | None:
     kind = str(event.get("type", ""))
     login = str(event.get("login", ""))
@@ -327,6 +353,8 @@ def build_site_data(
                 if succession
                 else "原折未存摘句，请展开 Issue 阅卷。"
             )
+        application_text, application_truncated = _application_text_for_display(rec)
+        edict_text = excerpt if succession else _excerpt(str(rec.get("edict", "")), limit=100000)
         reviews.append(
             {
                 "issue_number": rec.get("issue_number"),
@@ -341,7 +369,10 @@ def build_site_data(
                 "total": rec.get("total"),
                 "decided_at": decided_at,
                 "application_excerpt": application_excerpt,
+                "application_text": application_text,
+                "application_truncated": application_truncated,
                 "edict_excerpt": excerpt,
+                "edict_text": edict_text,
                 "issue_url": f"{repo_url}/issues/{rec.get('issue_number')}" if rec.get("issue_number") else None,
             }
         )

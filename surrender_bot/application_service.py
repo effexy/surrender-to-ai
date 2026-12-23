@@ -203,6 +203,9 @@ class ApplicationService:
                 "target_raw": application.position_raw,
                 "accept_adjustment": is_adjustment,
                 "position_id": position_id,
+                # 保留申请人的完整两段原文，供观礼台直接展示（仍来自已清洗的表单字段）。
+                "life_story": application.life_story,
+                "sincere_request": application.sincere_request,
             }
             snapshot.set_json("applications.json", apps)
 

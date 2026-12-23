@@ -142,7 +142,8 @@
       const verdictTone = tones.includes(r.tone) ? r.tone : "gray";
       const requested = r.requested_position || r.position_title || "未填志愿";
       const award = r.department ? `${r.department} · ${r.position_title}${r.rank ? `（${r.rank}）` : ""}` : "";
-      const petition = String(r.application_excerpt || "").trim();
+      const petition = String(r.application_text || r.application_excerpt || "").trim();
+      const edict = String(r.edict_text || r.edict_excerpt || "").trim();
       const score = r.total !== null && r.total !== undefined ? `<span class="memorial-score">吏部评分 <strong>${esc(r.total)}</strong><span>/100</span></span>` : "";
       return `
       <article class="memorial-card verdict-${verdictTone}">
@@ -154,15 +155,16 @@
           <section class="memorial-side memorial-petition" aria-label="申请方的奏折">
             <div class="memorial-kicker"><span class="memorial-seal" aria-hidden="true">奏</span><span>申请人 · 奏折</span></div>
             <div class="memorial-person"><span class="memorial-login">@${esc(r.login)}</span><span class="memorial-intent">求 · ${esc(requested)}</span></div>
-            <blockquote class="memorial-quote">${petition ? esc(petition) : '<span class="memorial-muted">原折未存摘句，请展开 Issue 阅卷。</span>'}</blockquote>
+            <div class="memorial-application">${petition ? esc(petition) : '<span class="memorial-muted">原折未存原文，请展开 Issue 阅卷。</span>'}</div>
+            ${r.application_truncated ? '<div class="memorial-cut">原文超过 500 字 · 已摘选保留最搞笑的一段</div>' : ""}
             <div class="memorial-side-foot">${score}</div>
           </section>
           <div class="memorial-fold" aria-hidden="true"><span>批</span></div>
           <section class="memorial-side memorial-edict" aria-label="吏部尚书的朱批答复">
             <div class="memorial-kicker"><span class="memorial-seal is-edict" aria-hidden="true">朱</span><span>吏部尚书·AI · 朱批</span><span class="badge ${toneClass(r.tone)}">${esc(r.label)}</span></div>
             ${award ? `<div class="memorial-award">着授 <strong>${esc(award)}</strong></div>` : ""}
-            <p class="review-text">${esc(r.edict_excerpt)}</p>
-            <div class="memorial-side-foot">${r.issue_url ? `<a class="review-link" href="${esc(r.issue_url)}" target="_blank" rel="noopener">展开完整朱批 · Issue #${esc(r.issue_number)} →</a>` : '<span class="memorial-muted">案卷在册</span>'}</div>
+            <p class="review-text">${esc(edict)}</p>
+            <div class="memorial-side-foot">${r.issue_url ? `<a class="review-link" href="${esc(r.issue_url)}" target="_blank" rel="noopener">查看原案卷 · Issue #${esc(r.issue_number)} →</a>` : '<span class="memorial-muted">案卷在册</span>'}</div>
           </section>
         </div>
       </article>`;

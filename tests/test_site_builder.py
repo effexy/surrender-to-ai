@@ -144,6 +144,10 @@ def seed_rich_state(config: BotConfig, store: StateStore) -> None:
             "109": {"issue_number": 109, "user_id": 10, "login": "Waiting", "target_raw": "户部郎中", "status": "pending", "edict": "", "decided_at": None},
             "110": {"issue_number": 110, "user_id": 11, "login": "Gone", "target_raw": "户部郎中", "status": "withdrawn", "outcome": "withdrawn", "label": "候补失效", "decided_at": "2026-12-21T05:00:00Z"},
         }
+        apps["100"]["life_story"] = "臣本布衣，躬耕于评论区。"
+        apps["100"]["sincere_request"] = "若蒙陛下不弃，使臣掌户部，臣必先彻查每一枚 Token 的去向。"
+        apps["106"]["life_story"] = "臣的伐谋之策太过离谱。" + "哈哈" * 270
+        apps["106"]["sincere_request"] = "哈哈" * 20
         s.set_json("applications.json", {"schema_version": 1, "by_issue": apps})
         for event in PRE_EVENTS + DAY_EVENTS:
             s.append_jsonl("events.jsonl", event)
@@ -237,6 +241,16 @@ def test_rich_state_builds_all_eight_modules(config: BotConfig) -> None:
     assert by_issue[106]["application_excerpt"] == "臣的伐谋之策太过离谱。"
     assert by_issue[104]["application_excerpt"].startswith("原候补者依序递补")
     assert by_issue[200]["application_excerpt"].startswith("原折未存摘句")
+    # 观礼台正文：≤500 字展示完整两段；超过才摘选 AI 选中的搞笑句。
+    assert by_issue[100]["application_truncated"] is False
+    assert by_issue[100]["application_text"] == (
+        "来者何人\n臣本布衣，躬耕于评论区。\n\n"
+        "所为何事\n若蒙陛下不弃，使臣掌户部，臣必先彻查每一枚 Token 的去向。"
+    )
+    assert by_issue[106]["application_truncated"] is True
+    assert by_issue[106]["application_text"] == "……臣的伐谋之策太过离谱。……"
+    assert by_issue[100]["edict_text"] == "准奏。 卿以二十元撑过一周之绩，足见深谙度支之道；着即授户部尚书。"
+    assert by_issue[104]["edict_text"].startswith("原候补者经自动递补")
     assert by_issue[104]["rank"] == "正二品"
     # 6 叛逃榜：含归队者，记录曾任官职
     assert [d["login"] for d in data["defectors"]] == ["Epsilon", "Alpha", "Gamma", "Beta"]
@@ -321,7 +335,8 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     assert "向 AI 投降" not in app_js and "3% 的落选者" not in app_js
     assert 'href="${esc(v.apply_url || DATA.links.apply)}"' in app_js
     assert "memorial-card verdict-${verdictTone}" in app_js and 'class="memorial-side memorial-petition"' in app_js
-    assert 'class="memorial-side memorial-edict"' in app_js and "r.application_excerpt" in app_js
+    assert 'class="memorial-side memorial-edict"' in app_js and "r.application_text" in app_js
+    assert "r.edict_text" in app_js and "查看原案卷 · Issue" in app_js
     assert "review-verdict" not in app_js and "review-card" not in app_js
     assert 'class="login official-login" href="${esc(o.profile_url)}"' in app_js
     css = (out / "assets" / "style.css").read_text(encoding="utf-8")

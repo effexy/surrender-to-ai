@@ -100,6 +100,7 @@ def test_happy_path_updates_state_ledger_and_github() -> None:
     assert rec["position_id"] == "revenue_shangshu"
     assert rec["total"] == 86 and rec["real_office"]["title"] == "户部尚书"
     assert rec["edict"].startswith("**准奏。**")
+    assert rec["life_story"] and rec["sincere_request"]
     assert len(rec["body_hash"]) == 64 and f"body={rec['body_hash'][:16]}" in body
     officials = snapshot.get_json("officials.json")
     assert len(officials["seats"]["revenue_shangshu"]) == 1
