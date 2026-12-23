@@ -299,7 +299,7 @@ def test_write_site_outputs_pages_assets_data_and_archives(config: BotConfig, tm
     # 未信任内容被转义；页面只引用本地资源，无外链脚本。
     assert "<script>" not in page and "http://" not in page and "cdn." not in page
     index = (out / "index.html").read_text(encoding="utf-8")
-    assert '<script src="data.js"></script>' in index and '<script src="assets/app.js"></script>' in index
+    assert '<script src="data.js?v=20261222001000"></script>' in index and '<script src="assets/app.js"></script>' in index
     assert '<img class="seal-logo" src="assets/logo.svg"' in index
     assert "人类只负责立规矩" not in index
     assert "点亮 Star，是归顺；熄灭 Star，是叛逃。" in index

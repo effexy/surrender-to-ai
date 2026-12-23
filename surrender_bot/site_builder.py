@@ -570,6 +570,10 @@ def write_site(
         shutil.rmtree(assets_dst)
     shutil.copytree(assets_src, assets_dst)
     template = (root / "site" / "index.html").read_text(encoding="utf-8")
+    # GitHub Pages/CDN 会缓存 data.js；用构建时间做查询串，新构建立即拿到新账本。
+    build_id = str(data.get("generated_at") or "").replace("-", "").replace(":", "").replace("T", "").replace("Z", "")
+    if build_id:
+        template = template.replace('src="data.js"', f'src="data.js?v={build_id}"')
     (output_dir / "index.html").write_text(template, encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     (output_dir / "data.js").write_text("window.__SURRENDER_DATA__ = " + payload + ";\n", encoding="utf-8")

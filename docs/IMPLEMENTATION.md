@@ -12,7 +12,7 @@
 - [x] 入口 `.github/workflows/review-application.yml` + `scripts/run_review.py`
 - [x] Star 快照状态机 `surrender_bot/snapshot_service.py`：按 `starred_at` 编号、连续两次缺失才判叛逃、销号失踪区分、归队保留历史、官员自动革职、候补按分数/提交时间递补并通知原 Issue
 - [x] 开国封号生成 `surrender_bot/title_generator.py`：前 100 名保底封号、失败保留 pending 下次快照重试、永久封存、全局去重
-- [x] 入口 `.github/workflows/snapshot-stargazers.yml` + `scripts/run_snapshot.py`（每 10 分钟 + 手动触发）
+- [x] 入口 `.github/workflows/snapshot-stargazers.yml` + `scripts/run_snapshot.py`（错峰每 10 分钟 + 新 Star `watch` 即时触发 + 手动触发）
 - [x] 每日邸报 `surrender_bot/gazette_service.py`：事件账本按北京时间自然日汇总、七栏目 Markdown（含「奏折摘选」：按创意分遴选当日奏折原句与朱批）、AI 按语数字防幻觉与降级省略、Discussions 发布/降级、`gazettes.json` 幂等账本、漏期自动补发
 - [x] 入口 `.github/workflows/daily-gazette.yml` + `scripts/run_gazette.py`（每日 UTC 00:00 = 北京时间 08:00 + 手动指定日期补发）
 - [x] 观礼台 `surrender_bot/site_builder.py` + `site/` + `scripts/publish_site.py`：读取 state 生成 `dist/index.html`、`data.js`、静态资源与 `daily/YYYY-MM-DD.html` 存档
@@ -72,7 +72,7 @@ AI 持续不可用：Issue 保持 open、加 `待审`、只评论一次“吏部
 
 ## 快照工作流（`snapshot-stargazers.yml`）
 
-触发：`schedule` 每 10 分钟 + `workflow_dispatch`。权限 `contents: write`、`issues: write`。
+触发：`watch`（新增 Star 即时触发，仅 `started`）、错峰 `schedule` 每 10 分钟 + `workflow_dispatch`。权限 `contents: write`、`issues: write`。GitHub 的 `schedule` 是 best-effort，不保证准点或必达；取消 Star 仍需靠定时/手动快照发现。
 
 每次运行：拉取完整 Stargazers → 按 `starred_at`（同刻按 user id）登记新臣民 → 前 100 名预约并调用 DeepSeek 拟封号（缺 Key/失败则 pending，下次重试）→ 在册却缺席者第一次仅记嫌疑，连续第二次且 GitHub 账号仍存在才确认叛逃（账号 404 记销号失踪）→ 叛逃/失踪官员自动革职 → 仅对**本次实际空出的编制**按候补总分降序、提交时间升序递补 → 在原候补 Issue 评论递补批复、加 `准奏`、去 `候补`、关闭 completed。
 
