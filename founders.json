@@ -7,13 +7,13 @@
       "login": "effexy",
       "display_name": null,
       "joined_at": "2026-12-23T04:24:16Z",
-      "status": "pending",
-      "title": "",
-      "reason": "",
+      "status": "sealed",
+      "title": "开国首义侯·艾弗西侯",
+      "reason": "取effexy音译作艾弗西，正合首义之名，以爵位加身，庄重又俏皮。",
       "reserved_at": "2026-12-23T05:04:48.419294Z",
-      "sealed_at": null,
-      "model": "",
-      "attempts": 0
+      "sealed_at": "2026-12-23T05:04:57.361582Z",
+      "model": "deepseek-flash",
+      "attempts": 1
     },
     "2": {
       "order": 2,
