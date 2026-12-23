@@ -431,8 +431,8 @@ def test_precheck_basic_rules(config: BotConfig) -> None:
     assert codes == {"not_starred"}
     codes = {i.code for i in check_applicant_eligibility(config, make_applicant(account_type="Bot"))}
     assert codes == {"not_human"}
-    codes = {i.code for i in check_applicant_eligibility(config, make_applicant(account_age_days=3))}
-    assert codes == {"account_too_new"}
+    codes = {i.code for i in check_applicant_eligibility(config, make_applicant(account_age_days=0))}
+    assert codes == set()  # 不再设置账号注册天数门槛
     codes = {i.code for i in check_applicant_eligibility(config, good, pending_count=1)}
     assert codes == {"pending_exists"}
     codes = {i.code for i in check_applicant_eligibility(config, good, submissions_in_window=2)}

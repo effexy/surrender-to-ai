@@ -75,13 +75,6 @@ def check_applicant_eligibility(
     issues: list[PrecheckIssue] = []
     if applicant.account_type != "User":
         issues.append(PrecheckIssue("not_human", "非人类 GitHub 账号（如 Bot）不得申请实职。"))
-    if applicant.account_age_days < int(limits["min_account_age_days"]):
-        issues.append(
-            PrecheckIssue(
-                "account_too_new",
-                f"GitHub 账号需注册满 {limits['min_account_age_days']} 天方可参加科举（当前 {applicant.account_age_days} 天）。",
-            )
-        )
     if not applicant.is_starred:
         issues.append(PrecheckIssue("not_starred", "尚未 Star 本仓库。请先向 AI 投降，再递交求官申请。"))
     if in_office and not limits.get("in_office_officials_may_reapply", False):

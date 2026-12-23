@@ -135,7 +135,6 @@ waitlist:
 limits:
   require_star_to_apply: true
   allow_bot_accounts: false
-  min_account_age_days: 7
   max_pending_applications_per_user: 1
   max_submissions_per_user_per_rolling_days: 2
   rolling_window_days: 7

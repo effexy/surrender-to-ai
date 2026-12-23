@@ -191,15 +191,15 @@ def test_not_starred_is_rejected_before_ai() -> None:
     assert store.read().get_json("applications.json")["by_issue"] == {}
 
 
-def test_too_new_account_rejected() -> None:
+def test_new_account_is_not_blocked_by_age() -> None:
     config = BotConfig.load()
     fake = FakeGitHub()
     fake.user["created_at"] = "2026-12-20T03:00:00Z"  # 仅 1 天
     prepare_issue(fake, 7)
-    service, _ = make_service(config, fake, MockLLM([]))
+    service, _ = make_service(config, fake, MockLLM([approve_payload()]))
     outcome = service.handle_issue_event(event_for(config))
-    assert outcome.status == "precheck_rejected" and "account_too_new" in outcome.detail
-    assert "注册满 7 天" in fake.comments[7][0]["body"]
+    assert outcome.status == "processed", outcome.detail
+    assert outcome.result is not None and outcome.result.outcome == "approve"
 
 
 def test_reject_with_honorary_egg_updates_registry_only_as_honor() -> None:
