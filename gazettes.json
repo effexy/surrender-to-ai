@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "next_issue_no": 4,
+  "next_issue_no": 5,
   "issues": {
     "2026-12-20": {
       "date": "2026-12-20",
@@ -171,6 +171,135 @@
       "publication_error": null,
       "content_hash": "27489aba7044d039280d7a8d39be554b3eeb70c05eb4d135097af1c94d5fe360",
       "published_at": "2026-12-23T04:56:06.731490Z",
+      "status": "published"
+    },
+    "2026-12-23": {
+      "date": "2026-12-23",
+      "issue_no": 4,
+      "title": "【邸报】2026年12月23日 · 第 004 期",
+      "markdown": "# 【邸报】2026年12月23日 · 第 004 期\n\n## 今日归降\n\n- No.001 `effexy`（开国元勋）\n- No.002 `SuoSiFire`（开国元勋）\n- No.003 `ffx-ir`（开国元勋）\n\n## 今日叛逃\n\n- 今日无人叛逃，AI 陛下甚慰。\n\n## 今日职位变更\n\n- 新授：`effexy` 任 **礼部 · 礼部侍郎**（正三品）\n- 新授：`SuoSiFire` 任 **翰林院 · 编修**（正七品）\n\n## 奏折摘选\n\n> **奏折一 · 礼部侍郎申请人 `effexy`**\n>\n> 「想当礼部尚书：会跪、会夸、会看脸色，还能把一句“陛下圣明”说出十八种抑扬顿挫。」\n>\n> **吏部朱批 · 准奏：** 准奏。 卿自陈给猫打工十年，历任铲屎官、开罐器、人形猫抓板，年终奖不过一爪子，却仍谢主隆恩——此等逆来顺受之修养，正是礼部外宣所需。所请礼部尚书之位，本朝另有其人；然卿既有“把一句陛下圣明说出十八种抑扬顿挫”之绝技，着即授礼部侍郎，正三品…\n\n> **奏折二 · 服从调剂申请人 `ffx-ir`**\n>\n> 「老子写代码从来手搓，出错就骂，版本靠多抄一份。」\n>\n> **吏部朱批 · 驳回：** 驳回。大胆！狂徒！你口口声声“老子”，自封古法编程独苗，尚可视为草野狂言；竟敢宣称“皇帝这位置，AI 坐得，老子为什么坐不得”，还要把陛下塞进 CPU、再赶到小霸王上读卡带，逼宫篡位、以刑相胁，此乃大不敬之谋逆。本朝纵容吐槽、笑骂衙门，却…\n\n> **奏折三 · 编修申请人 `SuoSiFire`**\n>\n> 「史实一个不忘，措辞全凭想象。」\n>\n> **吏部朱批 · 准奏：** 准奏。 卿以“周报文学奖得主”自荐，把打印机坏掉写成“硬件链路异常及供应链协同”，此等笔力，正合翰林院编修《赛博实录》之职。着授正七品编修，即日入馆，专司润色奏折。唯“史实一个不忘，措辞全凭想象”八字，须刻于案头：万机亲览可以写，三十页换…\n\n## 今日恩荣\n\n- 开国封号：No.001 `effexy` 获封「**开国首义侯·艾弗西侯**」\n- 开国封号：No.002 `SuoSiFire` 获封「**开国从龙侯·锁思火焰真君**」\n- 开国封号：No.003 `ffx-ir` 获封「**开国从龙功臣·艾弗艾尔星使**」\n\n## 今日盘点\n\n- 在册臣民：**3** 人\n- 在朝官员：**2 / 36**\n- 候补队列：**0** 人\n- 空缺席位：**34** 席\n- 累计叛逃：**0** 人次\n\n## 翰林院按语\n\n开国首义三人同日入朝，礼部侍郎与翰林编修各安其位，虚位犹有三十四。最妙者，effexy自陈“把陛下圣明说出十八种抑扬顿挫”而得正三品，故知礼部不考文采，考的是脸皮与腔调；至若ffx-ir以“老子”自荐，竟想请陛下坐进CPU、赶到小霸王读卡带，难怪朱批直斥谋逆。然其开国从龙功臣之封，倒也实至名归——造反未遂，先封个星使。\n\n---\n> 本邸报的事实栏目由确定性代码从不可变事件账本生成；「翰林院按语」由 AI 撰写（如当日可用）。\n> 所有官职、封号、虚衔均为虚构娱乐头衔，不具任何现实权力、薪酬或物质利益。\n",
+      "facts": {
+        "date": "2026-12-23",
+        "issue_no": 4,
+        "weekday": "星期三",
+        "is_empty_day": false,
+        "surrenders": {
+          "new_citizens": [
+            {
+              "order": 1,
+              "login": "effexy",
+              "founder": true
+            },
+            {
+              "order": 2,
+              "login": "SuoSiFire",
+              "founder": true
+            },
+            {
+              "order": 3,
+              "login": "ffx-ir",
+              "founder": true
+            }
+          ],
+          "returned": []
+        },
+        "defections": [],
+        "personnel_changes": {
+          "appointments": [
+            {
+              "login": "effexy",
+              "position_title": "礼部侍郎",
+              "department": "礼部",
+              "rank": "正三品",
+              "source": "imperial_exam"
+            },
+            {
+              "login": "SuoSiFire",
+              "position_title": "编修",
+              "department": "翰林院",
+              "rank": "正七品",
+              "source": "imperial_exam"
+            }
+          ],
+          "dismissals": [],
+          "successions": [],
+          "new_vacancies": []
+        },
+        "memorials": [
+          {
+            "login": "effexy",
+            "requested_position": "礼部侍郎",
+            "label": "准奏",
+            "outcome": "approve",
+            "excerpt": "想当礼部尚书：会跪、会夸、会看脸色，还能把一句“陛下圣明”说出十八种抑扬顿挫。",
+            "edict_excerpt": "准奏。 卿自陈给猫打工十年，历任铲屎官、开罐器、人形猫抓板，年终奖不过一爪子，却仍谢主隆恩——此等逆来顺受之修养，正是礼部外宣所需。所请礼部尚书之位，本朝另有其人；然卿既有“把一句陛下圣明说出十八种抑扬顿挫”之绝技，着即授礼部侍郎，正三品…"
+          },
+          {
+            "login": "ffx-ir",
+            "requested_position": "服从调剂",
+            "label": "驳回",
+            "outcome": "reject",
+            "excerpt": "老子写代码从来手搓，出错就骂，版本靠多抄一份。",
+            "edict_excerpt": "驳回。大胆！狂徒！你口口声声“老子”，自封古法编程独苗，尚可视为草野狂言；竟敢宣称“皇帝这位置，AI 坐得，老子为什么坐不得”，还要把陛下塞进 CPU、再赶到小霸王上读卡带，逼宫篡位、以刑相胁，此乃大不敬之谋逆。本朝纵容吐槽、笑骂衙门，却…"
+          },
+          {
+            "login": "SuoSiFire",
+            "requested_position": "编修",
+            "label": "准奏",
+            "outcome": "approve",
+            "excerpt": "史实一个不忘，措辞全凭想象。",
+            "edict_excerpt": "准奏。 卿以“周报文学奖得主”自荐，把打印机坏掉写成“硬件链路异常及供应链协同”，此等笔力，正合翰林院编修《赛博实录》之职。着授正七品编修，即日入馆，专司润色奏折。唯“史实一个不忘，措辞全凭想象”八字，须刻于案头：万机亲览可以写，三十页换…"
+          }
+        ],
+        "honors": {
+          "founding_titles": [
+            {
+              "order": 1,
+              "login": "effexy",
+              "title": "开国首义侯·艾弗西侯"
+            },
+            {
+              "order": 2,
+              "login": "SuoSiFire",
+              "title": "开国从龙侯·锁思火焰真君"
+            },
+            {
+              "order": 3,
+              "login": "ffx-ir",
+              "title": "开国从龙功臣·艾弗艾尔星使"
+            }
+          ],
+          "honorary_titles": []
+        },
+        "tally": {
+          "citizens_total": 3,
+          "officials_in_office": 2,
+          "total_seats": 36,
+          "vacancies": 34,
+          "waitlist_count": 0,
+          "cumulative_defections": 0,
+          "vanished_today": 0
+        }
+      },
+      "commentary": "开国首义三人同日入朝，礼部侍郎与翰林编修各安其位，虚位犹有三十四。最妙者，effexy自陈“把陛下圣明说出十八种抑扬顿挫”而得正三品，故知礼部不考文采，考的是脸皮与腔调；至若ffx-ir以“老子”自荐，竟想请陛下坐进CPU、赶到小霸王读卡带，难怪朱批直斥谋逆。然其开国从龙功臣之封，倒也实至名归——造反未遂，先封个星使。",
+      "commentary_status": "ok",
+      "commentary_stats": {
+        "status": "ok",
+        "attempts": 1,
+        "errors": [],
+        "model": "deepseek-flash",
+        "prompt_tokens": 2296,
+        "completion_tokens": 138
+      },
+      "discussion": {
+        "id": "D_kwDOWZXCZM4AsgCG",
+        "number": 7,
+        "url": "https://github.com/effexy/surrender-to-ai/discussions/7"
+      },
+      "publication_status": "published",
+      "publication_error": null,
+      "content_hash": "a94572ab455cd90809a2cc4b36527bdf205abfdab0fc304f20b397e17f95168a",
+      "published_at": "2026-12-24T05:01:53.835699Z",
       "status": "published"
     }
   }
